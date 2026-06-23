@@ -1,0 +1,795 @@
+/* Windows 11 Fluent Design UI Core Styling */
+
+:root {
+  /* Fonts */
+  --font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', sans-serif;
+  --font-display: 'Outfit', 'Segoe UI Variable', sans-serif;
+
+  /* Transitions */
+  --transition-fast: 0.15s ease-out;
+  --transition-normal: 0.25s cubic-bezier(0.1, 0.9, 0.2, 1);
+
+  /* Light Theme Variables (Default) */
+  --bg-body: radial-gradient(circle at 50% 30%, #e8f0fe 0%, #dbe6f6 100%);
+  --win-bg: rgba(243, 243, 243, 0.82);
+  --win-border: rgba(0, 0, 0, 0.08);
+  --win-backdrop: blur(30px) saturate(125%);
+  --win-shadow: 0 16px 48px rgba(0, 0, 0, 0.12), 0 2px 8px rgba(0, 0, 0, 0.06);
+
+  --text-primary: #1f1f1f;
+  --text-secondary: #5f5f5f;
+  --text-muted: #878787;
+  --text-link: #0066cc;
+
+  --btn-bg: #fcfcfc;
+  --btn-border: rgba(0, 0, 0, 0.06);
+  --btn-hover-bg: #f5f5f5;
+  --btn-active-bg: #eaeaea;
+  --btn-text: #1f1f1f;
+
+  --btn-fn-bg: #f6f6f6;
+  --btn-fn-border: rgba(0, 0, 0, 0.05);
+  --btn-fn-hover-bg: #eeeeee;
+  --btn-fn-active-bg: #e2e2e2;
+
+  --row-active-indicator: #005a9e;
+  --row-hover-bg: rgba(0, 0, 0, 0.03);
+  --row-active-bg: rgba(0, 0, 0, 0.01);
+  --row-border-active: rgba(0, 90, 158, 0.6);
+
+  --titlebar-btn-hover: rgba(0, 0, 0, 0.06);
+  --titlebar-close-hover: #e81123;
+
+  --sidebar-bg: rgba(243, 243, 243, 0.95);
+  --sidebar-hover-bg: rgba(0, 0, 0, 0.04);
+  --sidebar-active-bg: rgba(0, 0, 0, 0.07);
+
+  --flyout-bg: #ffffff;
+  --flyout-border: rgba(0, 0, 0, 0.1);
+  --flyout-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  --flyout-item-hover: rgba(0, 0, 0, 0.04);
+}
+
+html[data-theme="dark"] {
+  /* Dark Theme Variables */
+  --bg-body: radial-gradient(circle at 50% 30%, #1a1b26 0%, #0d0e15 100%);
+  --win-bg: rgba(32, 32, 32, 0.82);
+  --win-border: rgba(255, 255, 255, 0.07);
+  --win-backdrop: blur(30px) saturate(125%);
+  --win-shadow: 0 16px 48px rgba(0, 0, 0, 0.5), 0 2px 8px rgba(0, 0, 0, 0.3);
+
+  --text-primary: #ffffff;
+  --text-secondary: #a3a3a3;
+  --text-muted: #6f6f6f;
+  --text-link: #60cdff;
+
+  --btn-bg: rgba(255, 255, 255, 0.06);
+  --btn-border: rgba(255, 255, 255, 0.02);
+  --btn-hover-bg: rgba(255, 255, 255, 0.09);
+  --btn-active-bg: rgba(255, 255, 255, 0.04);
+  --btn-text: #ffffff;
+
+  --btn-fn-bg: rgba(255, 255, 255, 0.03);
+  --btn-fn-border: rgba(255, 255, 255, 0.01);
+  --btn-fn-hover-bg: rgba(255, 255, 255, 0.06);
+  --btn-fn-active-bg: rgba(255, 255, 255, 0.02);
+
+  --row-active-indicator: #60cdff;
+  --row-hover-bg: rgba(255, 255, 255, 0.015);
+  --row-active-bg: rgba(255, 255, 255, 0.005);
+  --row-border-active: rgba(96, 205, 255, 0.5);
+
+  --titlebar-btn-hover: rgba(255, 255, 255, 0.06);
+  --titlebar-close-hover: #e81123;
+
+  --sidebar-bg: rgba(44, 44, 44, 0.95);
+  --sidebar-hover-bg: rgba(255, 255, 255, 0.03);
+  --sidebar-active-bg: rgba(255, 255, 255, 0.06);
+
+  --flyout-bg: #2c2c2c;
+  --flyout-border: rgba(255, 255, 255, 0.08);
+  --flyout-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  --flyout-item-hover: rgba(255, 255, 255, 0.03);
+}
+
+/* Reset Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: var(--font-family);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+body {
+  background: var(--bg-body);
+  color: var(--text-primary);
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  transition: background var(--transition-normal);
+}
+
+/* Main Calculator Window Frame - Full Screen by default */
+.window-frame {
+  width: 100vw;
+  height: 100vh;
+  background: var(--win-bg);
+  backdrop-filter: var(--win-backdrop);
+  -webkit-backdrop-filter: var(--win-backdrop);
+  border: none;
+  box-shadow: none;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+  transition: background var(--transition-normal);
+}
+
+/* OS Window Titlebar */
+.window-titlebar {
+  height: 38px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-left: 16px;
+  font-size: 12px;
+  color: var(--text-secondary);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.02);
+  background: rgba(0, 0, 0, 0.015);
+  flex-shrink: 0;
+}
+
+.titlebar-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.titlebar-icon {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.titlebar-controls {
+  display: flex;
+  height: 100%;
+}
+
+.control-btn {
+  width: 46px;
+  height: 100%;
+  border: none;
+  background: transparent;
+  color: var(--text-primary);
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background var(--transition-fast), color var(--transition-fast);
+}
+
+.control-btn:hover {
+  background: var(--titlebar-btn-hover);
+}
+
+.close-btn:hover {
+  background: var(--titlebar-close-hover) !important;
+  color: #ffffff !important;
+}
+
+/* Window Content Body */
+.window-body {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  padding: 0 16px 16px 16px;
+}
+
+/* Main Content Area */
+.main-content {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  min-width: 0;
+}
+
+/* App Title Header */
+.app-header {
+  height: 48px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 8px;
+  margin-bottom: 8px;
+  flex-shrink: 0;
+}
+
+.menu-toggle-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 6px;
+  border: none;
+  background: transparent;
+  color: var(--text-primary);
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background var(--transition-fast);
+}
+
+.menu-toggle-btn:hover {
+  background: var(--titlebar-btn-hover);
+}
+
+.category-title {
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-left: 6px;
+}
+
+/* Layout Wrapper for converter elements - Mobile stack layout by default */
+.converter-layout {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Value Rows */
+.value-row {
+  border-left: 3px solid transparent;
+  padding: 8px 4px 8px 12px;
+  margin-bottom: 12px;
+  border-radius: 0 6px 6px 0;
+  transition: background var(--transition-fast), border-color var(--transition-fast);
+  cursor: pointer;
+  width: 100%;
+  min-width: 0;
+}
+
+.value-row:hover {
+  background: var(--row-hover-bg);
+}
+
+.value-row.active-row {
+  border-color: var(--row-active-indicator);
+  background: var(--row-active-bg);
+}
+
+.value-display-wrapper {
+  display: flex;
+  align-items: baseline;
+  margin-bottom: 2px;
+  width: 100%;
+  min-width: 0;
+}
+
+.unit-symbol {
+  font-size: 28px;
+  font-weight: 300;
+  margin-right: 12px;
+  color: var(--text-primary);
+  opacity: 0.85;
+}
+
+.value-text {
+  font-family: var(--font-display);
+  font-size: 42px;
+  font-weight: 300;
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex-grow: 1;
+  line-height: 1.1;
+  text-align: left;
+  min-width: 0;
+}
+
+.value-row.active-row .value-text {
+  font-weight: 500;
+}
+
+/* Unit Selector Trigger Button */
+.unit-picker-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  border: none;
+  color: var(--text-link);
+  font-size: 14px;
+  font-weight: 400;
+  padding: 4px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+  margin-left: -8px;
+  transition: background var(--transition-fast), color var(--transition-fast);
+}
+
+.unit-picker-btn:hover {
+  background: var(--row-hover-bg);
+}
+
+.unit-picker-btn i {
+  font-size: 9px;
+  transition: transform var(--transition-fast);
+}
+
+.unit-picker-btn:hover i {
+  transform: translateY(1px);
+}
+
+/* Exchange Rate Display Area */
+.rate-info-container {
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+  margin-bottom: 16px;
+  padding-left: 12px;
+}
+
+.rate-conversion-scale {
+  font-weight: 500;
+  color: var(--text-primary);
+  margin-bottom: 2px;
+}
+
+.rate-timestamp {
+  opacity: 0.85;
+}
+
+.update-rates-link {
+  background: transparent;
+  border: none;
+  color: var(--text-link);
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 2px 0;
+  margin-top: 4px;
+  display: inline-block;
+  outline: none;
+}
+
+.update-rates-link:hover {
+  text-decoration: underline;
+}
+
+.update-rates-link.loading {
+  pointer-events: none;
+  opacity: 0.6;
+}
+
+/* Custom Visual Keypad */
+.keypad-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  margin-top: auto;
+  border-radius: 6px;
+  overflow: hidden;
+  padding-bottom: 8px;
+}
+
+.keypad-btn {
+  height: 52px;
+  border: 1px solid var(--btn-border);
+  background: var(--btn-bg);
+  color: var(--btn-text);
+  font-size: 18px;
+  font-weight: 400;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  outline: none;
+  transition: background var(--transition-fast), border var(--transition-fast), transform 0.05s ease;
+}
+
+.keypad-btn:hover {
+  background: var(--btn-hover-bg);
+  border-color: rgba(0, 0, 0, 0.12);
+}
+
+.keypad-btn:active {
+  background: var(--btn-active-bg);
+  transform: scale(0.97);
+}
+
+.keypad-btn.secondary-btn {
+  background: var(--btn-fn-bg);
+  border-color: var(--btn-fn-border);
+  font-weight: 500;
+  font-size: 15px;
+}
+
+.keypad-btn.secondary-btn:hover {
+  background: var(--btn-fn-hover-bg);
+}
+
+.keypad-btn.secondary-btn:active {
+  background: var(--btn-fn-active-bg);
+}
+
+.keypad-btn.numeric-btn {
+  font-weight: 500;
+  font-size: 20px;
+}
+
+/* Hide disabled keypad slot buttons */
+.keypad-btn:disabled, .keypad-btn#key-neg:disabled, .keypad-btn#key-sign:disabled {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* Left Sidebar Draw Drawer (Mobile) */
+.sidebar-drawer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 260px;
+  height: 100%;
+  background: var(--sidebar-bg);
+  border-right: 1px solid var(--win-border);
+  box-shadow: 8px 0 24px rgba(0, 0, 0, 0.08);
+  z-index: 100;
+  transform: translateX(-100%);
+  transition: transform var(--transition-normal);
+  display: flex;
+  flex-direction: column;
+  padding: 8px 12px;
+}
+
+.sidebar-drawer.open {
+  transform: translateX(0);
+}
+
+.sidebar-drawer-header {
+  height: 48px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 16px;
+}
+
+.sidebar-drawer-title {
+  font-size: 16px;
+  font-weight: 600;
+  margin-left: 6px;
+}
+
+.sidebar-section-title {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text-secondary);
+  margin-left: 8px;
+  margin-bottom: 8px;
+}
+
+.sidebar-nav-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.sidebar-nav-item {
+  height: 38px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 12px;
+  font-size: 13.5px;
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: background var(--transition-fast);
+}
+
+.sidebar-nav-item:hover {
+  background: var(--sidebar-hover-bg);
+}
+
+.sidebar-nav-item.active {
+  background: var(--sidebar-active-bg);
+  font-weight: 500;
+}
+
+.sidebar-nav-icon {
+  font-size: 14px;
+  color: var(--text-secondary);
+  width: 18px;
+  text-align: center;
+}
+
+.sidebar-nav-item.active .sidebar-nav-icon {
+  color: var(--row-active-indicator);
+}
+
+/* Sidebar Overlay Backdrop */
+.sidebar-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.1);
+  z-index: 90;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--transition-normal);
+}
+
+html[data-theme="dark"] .sidebar-overlay {
+  background: rgba(0, 0, 0, 0.35);
+}
+
+.sidebar-overlay.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Unit Dropdown Flyout Panel (Mobile bottom sheet default) */
+.unit-flyout {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 60%;
+  background: var(--flyout-bg);
+  border-top: 1px solid var(--win-border);
+  box-shadow: 0 -8px 32px rgba(0, 0, 0, 0.08);
+  border-radius: 12px 12px 0 0;
+  z-index: 80;
+  transform: translateY(100%);
+  transition: transform var(--transition-normal);
+  display: flex;
+  flex-direction: column;
+  padding: 14px 16px;
+}
+
+.unit-flyout.open {
+  transform: translateY(0);
+}
+
+.flyout-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+html[data-theme="dark"] .flyout-header {
+  border-bottom-color: rgba(255, 255, 255, 0.05);
+}
+
+.flyout-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.flyout-close-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-primary);
+  font-size: 20px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 4px;
+}
+
+.flyout-close-btn:hover {
+  background: var(--titlebar-btn-hover);
+}
+
+.flyout-list {
+  list-style: none;
+  overflow-y: auto;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-right: 4px;
+}
+
+/* Custom flyout list scrollbar */
+.flyout-list::-webkit-scrollbar {
+  width: 4px;
+}
+.flyout-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+.flyout-list::-webkit-scrollbar-thumb {
+  background: var(--btn-fn-active-bg);
+  border-radius: 2px;
+}
+
+.flyout-item {
+  height: 38px;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13.5px;
+  transition: background var(--transition-fast);
+}
+
+.flyout-item:hover {
+  background: var(--flyout-item-hover);
+}
+
+.flyout-item.active {
+  background: var(--sidebar-active-bg);
+  font-weight: 500;
+}
+
+.flyout-item-symbol {
+  font-size: 12px;
+  color: var(--text-secondary);
+  background: var(--btn-fn-bg);
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.flyout-item.active .flyout-item-symbol {
+  color: var(--text-primary);
+  background: var(--btn-fn-active-bg);
+}
+
+/* ==========================================
+   Responsive Styles for Laptops / Computers (Full Length UI)
+   ========================================== */
+
+@media (min-width: 768px) {
+  /* Side-by-side Layout: inputs on the left, keypad on the right */
+  .converter-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr;
+    grid-template-areas: 
+      "from keypad"
+      "to keypad"
+      "rate keypad";
+    gap: 16px 48px;
+    align-items: start;
+    padding-top: 16px;
+    width: 100%;
+  }
+
+  #from-row {
+    grid-area: from;
+    margin-bottom: 0;
+  }
+
+  #to-row {
+    grid-area: to;
+    margin-bottom: 0;
+  }
+
+  #rate-info-container {
+    grid-area: rate;
+    margin-bottom: 0;
+    padding-left: 12px;
+  }
+
+  .keypad-grid {
+    grid-area: keypad;
+    height: 100%;
+    max-height: 480px;
+    max-width: 450px;
+    width: 100%;
+    margin-top: 0;
+    padding-bottom: 0;
+    justify-self: end;
+    align-content: stretch;
+    gap: 4px;
+  }
+  
+  .keypad-btn {
+    height: 100%;
+    min-height: 60px;
+    font-size: 20px;
+  }
+  
+  .keypad-btn.numeric-btn {
+    font-size: 24px;
+  }
+
+  .value-text {
+    font-size: 56px;
+  }
+
+  .unit-symbol {
+    font-size: 36px;
+  }
+
+  /* Center the unit flyout as a dialog on laptop screens instead of full bottom sheet */
+  .unit-flyout {
+    width: 340px;
+    height: 420px;
+    bottom: auto;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%) scale(0.9);
+    border-radius: 8px;
+    border: 1px solid var(--win-border);
+    box-shadow: var(--flyout-shadow);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform var(--transition-normal), opacity var(--transition-normal);
+  }
+  
+  .unit-flyout.open {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
+@media (min-width: 1024px) {
+  /* Permanently pin navigation sidebar drawer on laptop screens */
+  .window-body {
+    flex-direction: row;
+    padding: 0 16px 16px 0;
+  }
+  
+  .sidebar-drawer {
+    position: relative;
+    transform: translateX(0);
+    height: 100%;
+    width: 260px;
+    border-right: 1px solid var(--win-border);
+    box-shadow: none;
+    background: transparent;
+    margin-right: 20px;
+    padding-top: 0;
+  }
+
+  /* Hide hamburger and close drawer buttons when pinned open */
+  .app-header .menu-toggle-btn#menu-toggle,
+  .sidebar-drawer-header {
+    display: none;
+  }
+  
+  .sidebar-overlay {
+    display: none;
+  }
+}
+
+/* Stylized reopen prompt if the close mock button is triggered */
+#reopen-calc-btn {
+  font-family: var(--font-family);
+  animation: bounceReopen 0.3s ease-out;
+}
+
+@keyframes bounceReopen {
+  0% { transform: scale(0.7); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}

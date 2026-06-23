@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Random Quote Generator</title>
+  <style>
+    :root{
+      --bg: linear-gradient(135deg,#f6d365 0%,#fda085 100%);
+      --card: rgba(255,255,255,0.95);
+      --accent: #ff6b6b;
+      --text: #333;
+      --muted: #666;
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background:var(--bg);
+      padding:20px;
+    }
+
+    .card{
+      width:100%;
+      max-width:720px;
+      background:var(--card);
+      border-radius:12px;
+      padding:28px;
+      box-shadow:0 10px 30px rgba(0,0,0,0.12);
+      text-align:center;
+    }
+
+    h1{
+      margin:0 0 12px;
+      font-size:1.4rem;
+      color:var(--text);
+      letter-spacing:0.2px;
+    }
+
+    blockquote{
+      margin:18px auto;
+      font-size:1.25rem;
+      line-height:1.45;
+      color:var(--text);
+      max-width:720px;
+      font-style:italic;
+      position:relative;
+      padding:16px 20px;
+      border-left:4px solid rgba(0,0,0,0.06);
+      background:linear-gradient(180deg, rgba(255,255,255,0.6), transparent);
+      border-radius:8px;
+      min-height:80px;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+    }
+
+    .author{
+      margin-top:12px;
+      font-size:0.95rem;
+      color:var(--muted);
+      text-align:right;
+    }
+
+    .controls{
+      display:flex;
+      gap:12px;
+      justify-content:center;
+      margin-top:18px;
+      flex-wrap:wrap;
+    }
+
+    button{
+      background:var(--accent);
+      color:white;
+      border:0;
+      padding:10px 16px;
+      border-radius:8px;
+      font-size:1rem;
+      cursor:pointer;
+      box-shadow:0 6px 14px rgba(0,0,0,0.12);
+      transition:transform .12s ease, box-shadow .12s ease, opacity .12s;
+    }
+    button:active{ transform:translateY(1px) scale(.997); }
+    button.secondary{
+      background:transparent;
+      color:var(--text);
+      border:1px solid rgba(0,0,0,0.06);
+      box-shadow:none;
+    }
+
+    small.hint{ display:block; margin-top:10px; color:var(--muted); }
+
+    /* simple fade animation when quote changes */
+    .fade {
+      animation: fadeIn .28s ease;
+    }
+    @keyframes fadeIn {
+      from { opacity:0; transform:translateY(6px); }
+      to   { opacity:1; transform:translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <main class="card" aria-labelledby="title">
+    <h1 id="title">Random Quote Generator</h1>
+
+    <!-- quote text is in a region with aria-live so screenreaders announce updates -->
+    <blockquote id="quote" aria-live="polite" aria-atomic="true">
+      <span id="quote-text">Click "New Quote" to get inspired ✨</span>
+      <span class="author" id="quote-author"></span>
+    </blockquote>
+
+    <div class="controls">
+      <button id="new-quote">New Quote</button>
+      <button id="tweet" class="secondary" title="Share on Twitter">Share</button>
+    </div>
+
+    <small class="hint">Pro tip: press the <strong>spacebar</strong> to show a new quote.</small>
+  </main>
+
+  <script>
+    // ======= DATA: array of quote objects =========
+    // Each object has `text` and optionally `author`.
+    const quotes = [
+      { text: "The only way to do great work is to love what you do.", author: "Steve Jobs" },
+      { text: "Life is what happens when you're busy making other plans.", author: "John Lennon" },
+      { text: "Success usually comes to those who are too busy to be looking for it.", author: "Henry David Thoreau" },
+      { text: "Don't watch the clock; do what it does. Keep going.", author: "Sam Levenson" },
+      { text: "You miss 100% of the shots you don’t take.", author: "Wayne Gretzky" },
+      { text: "Whether you think you can or you think you can’t, you’re right.", author: "Henry Ford" },
+      { text: "Act as if what you do makes a difference. It does.", author: "William James" },
+      { text: "The best time to plant a tree was 20 years ago. The second best time is now.", author: "Chinese Proverb" },
+      { text: "Believe you can and you're halfway there.", author: "Theodore Roosevelt" },
+      { text: "Do what you can, with what you have, where you are.", author: "Theodore Roosevelt" }
+    ];
+
+    // ======= DOM references =========
+    const quoteText = document.getElementById('quote-text');
+    const quoteAuthor = document.getElementById('quote-author');
+    const newQuoteBtn = document.getElementById('new-quote');
+    const tweetBtn = document.getElementById('tweet');
+    const quoteBlock = document.getElementById('quote');
+
+    // ======= Random selection function ========
+    // Math.random() generates a number in [0, 1)
+    // multiply by length, then Math.floor to get integer index
+    function getRandomIndex(array) {
+      return Math.floor(Math.random() * array.length);
+    }
+
+    // ======= showQuote: picks one and updates the DOM ========
+    function showQuote() {
+      if (!quotes.length) return;
+      const idx = getRandomIndex(quotes);
+      const q = quotes[idx];
+
+      // add a quick fade class for animation
+      quoteBlock.classList.remove('fade');
+      // force reflow to restart animation (small trick)
+      void quoteBlock.offsetWidth;
+      quoteBlock.classList.add('fade');
+
+      // update the visible text
+      quoteText.textContent = q.text;
+      quoteAuthor.textContent = q.author ? "— " + q.author : "";
+    }
+
+    // ======= wire up events ========
+    newQuoteBtn.addEventListener('click', showQuote);
+
+    // Allow keyboard: spacebar triggers new quote (but avoid when focusing buttons/inputs)
+    window.addEventListener('keydown', (e) => {
+      if (e.code === 'Space' && document.activeElement.tagName !== 'BUTTON' && document.activeElement.tagName !== 'INPUT') {
+        e.preventDefault();
+        showQuote();
+      }
+    });
+
+    // Tweet current quote (basic)
+    tweetBtn.addEventListener('click', () => {
+      const text = quoteText.textContent;
+      const author = quoteAuthor.textContent;
+      const tweet = encodeURIComponent(text + " " + author + " #quote");
+      const url = `https://twitter.com/intent/tweet?text=${tweet}`;
+      window.open(url, '_blank');
+    });
+
+    // Optional: Show an initial random quote on load
+    showQuote();
+  </script>
+</body>
+</html>

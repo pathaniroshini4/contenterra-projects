@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flamebite — Food Delivery</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        base: '#0f0f0f',
+        surface: '#1a1a1a',
+        card: '#222222',
+        border: '#2e2e2e',
+        muted: '#777777',
+        fg: '#f0ece4',
+        accent: '#ff6b35',
+        accentHover: '#ff8555',
+        warm: '#ffc857',
+        green: '#4ecb71',
+      },
+      fontFamily: {
+        display: ['Playfair Display', 'serif'],
+        body: ['DM Sans', 'sans-serif'],
+      }
+    }
+  }
+}
+</script>
+<style>
+  :root {
+    --accent: #ff6b35;
+    --accent-hover: #ff8555;
+    --warm: #ffc857;
+    --green: #4ecb71;
+    --base: #0f0f0f;
+    --surface: #1a1a1a;
+    --card: #222222;
+    --fg: #f0ece4;
+    --muted: #777777;
+    --border: #2e2e2e;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--base);
+    color: var(--fg);
+    overflow-x: hidden;
+  }
+  ::selection { background: var(--accent); color: #fff; }
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--base); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--muted); }
+
+  /* Hero floating orbs */
+  .hero-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.35;
+    animation: orbFloat 8s ease-in-out infinite alternate;
+    pointer-events: none;
+  }
+  .hero-orb:nth-child(1) { width: 400px; height: 400px; background: var(--accent); top: -100px; left: -100px; animation-delay: 0s; }
+  .hero-orb:nth-child(2) { width: 300px; height: 300px; background: var(--warm); bottom: -80px; right: -50px; animation-delay: -3s; }
+  .hero-orb:nth-child(3) { width: 200px; height: 200px; background: #ff4444; top: 40%; left: 60%; animation-delay: -5s; opacity: 0.2; }
+
+  @keyframes orbFloat {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(30px, -40px) scale(1.15); }
+  }
+
+  /* Reveal animations */
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.7s cubic-bezier(0.16,1,0.3,1), transform 0.7s cubic-bezier(0.16,1,0.3,1);
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Card hover */
+  .food-card {
+    transition: transform 0.35s cubic-bezier(0.16,1,0.3,1), box-shadow 0.35s ease;
+  }
+  .food-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 50px rgba(255,107,53,0.1);
+  }
+  .food-card .food-img {
+    transition: transform 0.5s cubic-bezier(0.16,1,0.3,1);
+  }
+  .food-card:hover .food-img {
+    transform: scale(1.08);
+  }
+
+  /* Category pill */
+  .cat-pill {
+    transition: all 0.3s ease;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .cat-pill:hover, .cat-pill.active {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+
+  /* Cart drawer */
+  .cart-overlay {
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(4px);
+    z-index: 100;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+  }
+  .cart-overlay.open { opacity: 1; pointer-events: all; }
+
+  .cart-drawer {
+    position: fixed; top: 0; right: 0; bottom: 0;
+    width: min(420px, 90vw);
+    background: var(--surface);
+    z-index: 101;
+    transform: translateX(100%);
+    transition: transform 0.4s cubic-bezier(0.16,1,0.3,1);
+    display: flex; flex-direction: column;
+    border-left: 1px solid var(--border);
+  }
+  .cart-drawer.open { transform: translateX(0); }
+
+  /* Toast */
+  .toast-container {
+    position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+    z-index: 200;
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    pointer-events: none;
+  }
+  .toast {
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--fg);
+    padding: 12px 24px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 500;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+    animation: toastIn 0.4s cubic-bezier(0.16,1,0.3,1) forwards, toastOut 0.3s ease 2s forwards;
+    pointer-events: auto;
+  }
+  .toast i { color: var(--green); margin-right: 8px; }
+
+  @keyframes toastIn {
+    from { opacity: 0; transform: translateY(20px) scale(0.95); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  @keyframes toastOut {
+    from { opacity: 1; transform: translateY(0); }
+    to { opacity: 0; transform: translateY(-10px); }
+  }
+
+  /* Badge pulse */
+  .badge-pulse {
+    animation: badgePulse 0.4s ease;
+  }
+  @keyframes badgePulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.4); }
+    100% { transform: scale(1); }
+  }
+
+  /* Hero food images floating */
+  .hero-food {
+    position: absolute;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+    animation: heroFoodFloat 6s ease-in-out infinite alternate;
+  }
+  .hero-food img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+  }
+  @keyframes heroFoodFloat {
+    0% { transform: translateY(0) rotate(0deg); }
+    100% { transform: translateY(-15px) rotate(2deg); }
+  }
+
+  /* Step connector line */
+  .step-line {
+    position: absolute;
+    top: 32px;
+    left: calc(50% + 32px);
+    width: calc(100% - 64px);
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--warm));
+    opacity: 0.3;
+  }
+
+  /* Search input */
+  .search-box:focus-within {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(255,107,53,0.15);
+  }
+
+  /* Quantity buttons */
+  .qty-btn {
+    width: 28px; height: 28px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--fg);
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-size: 14px;
+  }
+  .qty-btn:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+  /* Nav link hover */
+  .nav-link {
+    position: relative;
+  }
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: -4px; left: 0;
+    width: 0; height: 2px;
+    background: var(--accent);
+    transition: width 0.3s ease;
+  }
+  .nav-link:hover::after { width: 100%; }
+
+  /* Restaurant tag */
+  .rest-tag {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+
+  @media (max-width: 768px) {
+    .hero-food { display: none; }
+    .step-line { display: none; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- ==================== NAVBAR ==================== -->
+<nav class="fixed top-0 left-0 right-0 z-50 backdrop-blur-xl bg-base/80 border-b border-border">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+    <!-- Logo -->
+    <a href="#" class="flex items-center gap-2">
+      <div class="w-9 h-9 rounded-xl bg-accent flex items-center justify-center">
+        <i class="fa-solid fa-fire text-white text-sm"></i>
+      </div>
+      <span class="font-display text-xl text-fg tracking-tight">Flamebite</span>
+    </a>
+
+    <!-- Desktop nav -->
+    <div class="hidden md:flex items-center gap-8">
+      <a href="#menu" class="nav-link text-sm text-muted hover:text-fg transition-colors">Menu</a>
+      <a href="#restaurants" class="nav-link text-sm text-muted hover:text-fg transition-colors">Restaurants</a>
+      <a href="#how" class="nav-link text-sm text-muted hover:text-fg transition-colors">How It Works</a>
+      <a href="#contact" class="nav-link text-sm text-muted hover:text-fg transition-colors">Contact</a>
+    </div>
+
+    <!-- Right side -->
+    <div class="flex items-center gap-4">
+      <button id="cartBtn" class="relative p-2 rounded-xl hover:bg-card transition-colors" aria-label="Open cart">
+        <i class="fa-solid fa-bag-shopping text-fg text-lg"></i>
+        <span id="cartBadge" class="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-accent text-white text-[10px] font-bold flex items-center justify-center hidden">0</span>
+      </button>
+      <button class="hidden sm:flex items-center gap-2 px-4 py-2 bg-accent hover:bg-accentHover text-white text-sm font-semibold rounded-xl transition-colors">
+        <i class="fa-solid fa-right-to-bracket text-xs"></i>
+        Sign In
+      </button>
+      <!-- Mobile menu -->
+      <button id="mobileMenuBtn" class="md:hidden p-2 rounded-xl hover:bg-card transition-colors" aria-label="Menu">
+        <i class="fa-solid fa-bars text-fg"></i>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile menu dropdown -->
+<div id="mobileMenu" class="fixed top-16 left-0 right-0 z-40 bg-surface border-b border-border p-4 flex-col gap-3 hidden">
+  <a href="#menu" class="block py-2 px-4 rounded-xl text-sm text-muted hover:text-fg hover:bg-card transition-colors">Menu</a>
+  <a href="#restaurants" class="block py-2 px-4 rounded-xl text-sm text-muted hover:text-fg hover:bg-card transition-colors">Restaurants</a>
+  <a href="#how" class="block py-2 px-4 rounded-xl text-sm text-muted hover:text-fg hover:bg-card transition-colors">How It Works</a>
+  <a href="#contact" class="block py-2 px-4 rounded-xl text-sm text-muted hover:text-fg hover:bg-card transition-colors">Contact</a>
+</div>
+
+<!-- ==================== HERO ==================== -->
+<header class="relative min-h-[92vh] flex items-center overflow-hidden pt-16">
+  <div class="hero-orb"></div>
+  <div class="hero-orb"></div>
+  <div class="hero-orb"></div>
+
+  <!-- Floating food images (desktop only) -->
+  <div class="hero-food w-48 h-48 hidden lg:block" style="top:18%; right:8%; animation-delay:-1s;">
+    <img src="https://picsum.photos/seed/burger77/400/400.jpg" alt="Burger">
+  </div>
+  <div class="hero-food w-40 h-40 hidden lg:block" style="top:55%; right:18%; animation-delay:-3.5s;">
+    <img src="https://picsum.photos/seed/sushi44/400/400.jpg" alt="Sushi">
+  </div>
+  <div class="hero-food w-36 h-36 hidden lg:block" style="top:30%; right:30%; animation-delay:-5s; opacity:0.7;">
+    <img src="https://picsum.photos/seed/pizza99/400/400.jpg" alt="Pizza">
+  </div>
+
+  <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+    <div class="max-w-2xl">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-card border border-border text-sm text-muted mb-6">
+        <span class="w-2 h-2 rounded-full bg-green animate-pulse"></span>
+        Delivering in 25 min or less
+      </div>
+      <h1 class="font-display text-5xl sm:text-6xl lg:text-7xl leading-[1.05] mb-6">
+        Crave it.<br>
+        <span class="text-accent">Flame</span> it.<br>
+        Devour it.
+      </h1>
+      <p class="text-lg text-muted max-w-md mb-10 leading-relaxed">
+        From sizzling street tacos to hand-rolled sushi — your city's best restaurants, delivered hot to your door.
+      </p>
+
+      <!-- Search bar -->
+      <div class="search-box flex items-center gap-3 bg-surface border border-border rounded-2xl px-5 py-3.5 max-w-lg transition-all">
+        <i class="fa-solid fa-magnifying-glass text-muted"></i>
+        <input id="heroSearch" type="text" placeholder="Search restaurants, dishes..." class="bg-transparent outline-none flex-1 text-fg text-sm placeholder:text-muted/60">
+        <button class="px-5 py-2 bg-accent hover:bg-accentHover text-white text-sm font-semibold rounded-xl transition-colors">
+          Search
+        </button>
+      </div>
+
+      <!-- Stats -->
+      <div class="flex items-center gap-8 mt-10">
+        <div>
+          <div class="text-2xl font-bold text-fg">2,400+</div>
+          <div class="text-xs text-muted mt-0.5">Restaurants</div>
+        </div>
+        <div class="w-px h-10 bg-border"></div>
+        <div>
+          <div class="text-2xl font-bold text-fg">18 min</div>
+          <div class="text-xs text-muted mt-0.5">Avg. Delivery</div>
+        </div>
+        <div class="w-px h-10 bg-border"></div>
+        <div>
+          <div class="text-2xl font-bold text-fg">4.9 <i class="fa-solid fa-star text-warm text-sm"></i></div>
+          <div class="text-xs text-muted mt-0.5">App Rating</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ==================== CATEGORIES ==================== -->
+<section id="menu" class="py-20 relative">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="reveal">
+      <h2 class="font-display text-3xl sm:text-4xl mb-2">What are you craving?</h2>
+      <p class="text-muted mb-10">Explore by category or search for something specific</p>
+    </div>
+
+    <!-- Category pills -->
+    <div class="reveal flex gap-3 overflow-x-auto pb-4 mb-12 scrollbar-none" id="catContainer">
+      <button class="cat-pill active px-5 py-2.5 rounded-xl border border-border bg-card text-sm font-medium" data-cat="all">
+        <i class="fa-solid fa-grip mr-2 text-xs"></i>All
+      </button>
+      <button class="cat-pill px-5 py-2.5 rounded-xl border border-border bg-card text-sm font-medium text-muted" data-cat="burger">
+        <i class="fa-solid fa-burger mr-2 text-xs"></i>Burgers
+      </button>
+      <button class="cat-pill px-5 py-2.5 rounded-xl border border-border bg-card text-sm font-medium text-muted" data-cat="pizza">
+        <i class="fa-solid fa-pizza-slice mr-2 text-xs"></i>Pizza
+      </button>
+      <button class="cat-pill px-5 py-2.5 rounded-xl border border-border bg-card text-sm font-medium text-muted" data-cat="sushi">
+        <i class="fa-solid fa-fish mr-2 text-xs"></i>Sushi
+      </button>
+      <button class="cat-pill px-5 py-2.5 rounded-xl border border-border bg-card text-sm font-medium text-muted" data-cat="mexican">
+        <i class="fa-solid fa-pepper-hot mr-2 text-xs"></i>Mexican
+      </button>
+      <button class="cat-pill px-5 py-2.5 rounded-xl border border-border bg-card text-sm font-medium text-muted" data-cat="salad">
+        <i class="fa-solid fa-leaf mr-2 text-xs"></i>Salads
+      </button>
+      <button class="cat-pill px-5 py-2.5 rounded-xl border border-border bg-card text-sm font-medium text-muted" data-cat="dessert">
+        <i class="fa-solid fa-ice-cream mr-2 text-xs"></i>Desserts
+      </button>
+      <button class="cat-pill px-5 py-2.5 rounded-xl border border-border bg-card text-sm font-medium text-muted" data-cat="drinks">
+        <i class="fa-solid fa-mug-hot mr-2 text-xs"></i>Drinks
+      </button>
+    </div>
+
+    <!-- Food grid -->
+    <div id="foodGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+      <!-- Populated by JS -->
+    </div>
+
+    <div id="emptyState" class="hidden text-center py-20">
+      <i class="fa-solid fa-utensils text-4xl text-border mb-4"></i>
+      <p class="text-muted">No dishes found in this category</p>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== RESTAURANTS ==================== -->
+<section id="restaurants" class="py-20 bg-surface/50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="reveal">
+      <h2 class="font-display text-3xl sm:text-4xl mb-2">Top Restaurants</h2>
+      <p class="text-muted mb-10">Curated picks from our most-loved partners</p>
+    </div>
+
+    <div id="restGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- Populated by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- ==================== HOW IT WORKS ==================== -->
+<section id="how" class="py-20 relative overflow-hidden">
+  <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-accent/5 rounded-full blur-[120px] pointer-events-none"></div>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    <div class="reveal text-center mb-16">
+      <h2 class="font-display text-3xl sm:text-4xl mb-2">Three Steps to Satisfaction</h2>
+      <p class="text-muted">From tap to table in minutes</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 relative">
+      <div class="step-line hidden md:block"></div>
+
+      <div class="reveal text-center relative">
+        <div class="w-16 h-16 rounded-2xl bg-accent/10 border border-accent/20 flex items-center justify-center mx-auto mb-5">
+          <i class="fa-solid fa-hand-pointer text-accent text-xl"></i>
+        </div>
+        <div class="text-xs font-bold text-accent tracking-widest mb-2">STEP 01</div>
+        <h3 class="font-display text-xl mb-2">Browse & Pick</h3>
+        <p class="text-muted text-sm leading-relaxed">Explore hundreds of restaurants and dishes. Filter by cuisine, price, or rating to find exactly what you want.</p>
+      </div>
+
+      <div class="reveal text-center relative" style="transition-delay: 0.1s;">
+        <div class="w-16 h-16 rounded-2xl bg-warm/10 border border-warm/20 flex items-center justify-center mx-auto mb-5">
+          <i class="fa-solid fa-receipt text-warm text-xl"></i>
+        </div>
+        <div class="text-xs font-bold text-warm tracking-widest mb-2">STEP 02</div>
+        <h3 class="font-display text-xl mb-2">Place Your Order</h3>
+        <p class="text-muted text-sm leading-relaxed">Add to cart, customize your meal, and checkout in seconds. Multiple payment options available.</p>
+      </div>
+
+      <div class="reveal text-center relative" style="transition-delay: 0.2s;">
+        <div class="w-16 h-16 rounded-2xl bg-green/10 border border-green/20 flex items-center justify-center mx-auto mb-5">
+          <i class="fa-solid fa-truck-fast text-green text-xl"></i>
+        </div>
+        <div class="text-xs font-bold text-green tracking-widest mb-2">STEP 03</div>
+        <h3 class="font-display text-xl mb-2">Track & Enjoy</h3>
+        <p class="text-muted text-sm leading-relaxed">Follow your rider in real-time. Your food arrives hot, fresh, and ready to devour.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== PROMO BANNER ==================== -->
+<section class="py-20">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="reveal relative overflow-hidden rounded-3xl bg-gradient-to-br from-accent via-[#e84e1b] to-[#cc3d10] p-10 sm:p-16">
+      <div class="absolute top-0 right-0 w-80 h-80 bg-white/5 rounded-full -translate-y-1/2 translate-x-1/3"></div>
+      <div class="absolute bottom-0 left-0 w-60 h-60 bg-black/10 rounded-full translate-y-1/2 -translate-x-1/3"></div>
+      <div class="relative z-10 max-w-lg">
+        <div class="text-sm font-bold text-white/70 tracking-widest mb-3">LIMITED OFFER</div>
+        <h2 class="font-display text-3xl sm:text-4xl text-white mb-4">Get 40% Off Your First Order</h2>
+        <p class="text-white/80 mb-8 leading-relaxed">Sign up today and unlock exclusive deals. Use code FLAME40 at checkout — but hurry, it won't last.</p>
+        <div class="flex flex-wrap gap-3">
+          <button class="px-6 py-3 bg-white text-accent font-bold text-sm rounded-xl hover:bg-fg transition-colors">
+            Claim Offer
+          </button>
+          <button class="px-6 py-3 border-2 border-white/30 text-white font-semibold text-sm rounded-xl hover:bg-white/10 transition-colors">
+            View All Deals
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== CONTACT / NEWSLETTER ==================== -->
+<section id="contact" class="py-20 bg-surface/50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="reveal max-w-xl mx-auto text-center">
+      <h2 class="font-display text-3xl sm:text-4xl mb-2">Stay in the Loop</h2>
+      <p class="text-muted mb-8">Get early access to new restaurants, exclusive deals, and delivery updates</p>
+      <div class="flex gap-3">
+        <input id="emailInput" type="email" placeholder="Enter your email" class="flex-1 bg-card border border-border rounded-xl px-5 py-3 text-sm text-fg placeholder:text-muted/50 outline-none focus:border-accent focus:ring-2 focus:ring-accent/20 transition-all">
+        <button id="subscribeBtn" class="px-6 py-3 bg-accent hover:bg-accentHover text-white font-semibold text-sm rounded-xl transition-colors whitespace-nowrap">
+          Subscribe
+        </button>
+      </div>
+      <div id="emailMsg" class="mt-3 text-sm hidden"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== FOOTER ==================== -->
+<footer class="border-t border-border py-16">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-10 mb-12">
+      <div class="col-span-2 sm:col-span-1">
+        <div class="flex items-center gap-2 mb-4">
+          <div class="w-8 h-8 rounded-lg bg-accent flex items-center justify-center">
+            <i class="fa-solid fa-fire text-white text-xs"></i>
+          </div>
+          <span class="font-display text-lg text-fg">Flamebite</span>
+        </div>
+        <p class="text-muted text-sm leading-relaxed">Delivering happiness, one meal at a time. Available in 50+ cities.</p>
+      </div>
+      <div>
+        <h4 class="font-semibold text-sm text-fg mb-4">Company</h4>
+        <ul class="space-y-2.5">
+          <li><a href="#" class="text-sm text-muted hover:text-fg transition-colors">About Us</a></li>
+          <li><a href="#" class="text-sm text-muted hover:text-fg transition-colors">Careers</a></li>
+          <li><a href="#" class="text-sm text-muted hover:text-fg transition-colors">Blog</a></li>
+          <li><a href="#" class="text-sm text-muted hover:text-fg transition-colors">Press</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-semibold text-sm text-fg mb-4">Support</h4>
+        <ul class="space-y-2.5">
+          <li><a href="#" class="text-sm text-muted hover:text-fg transition-colors">Help Center</a></li>
+          <li><a href="#" class="text-sm text-muted hover:text-fg transition-colors">Safety</a></li>
+          <li><a href="#" class="text-sm text-muted hover:text-fg transition-colors">Refunds</a></li>
+          <li><a href="#" class="text-sm text-muted hover:text-fg transition-colors">Contact Us</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-semibold text-sm text-fg mb-4">Connect</h4>
+        <div class="flex gap-3 mb-5">
+          <a href="#" class="w-10 h-10 rounded-xl bg-card border border-border flex items-center justify-center text-muted hover:text-accent hover:border-accent/30 transition-all" aria-label="Instagram">
+            <i class="fa-brands fa-instagram"></i>
+          </a>
+          <a href="#" class="w-10 h-10 rounded-xl bg-card border border-border flex items-center justify-center text-muted hover:text-accent hover:border-accent/30 transition-all" aria-label="Twitter">
+            <i class="fa-brands fa-x-twitter"></i>
+          </a>
+          <a href="#" class="w-10 h-10 rounded-xl bg-card border border-border flex items-center justify-center text-muted hover:text-accent hover:border-accent/30 transition-all" aria-label="TikTok">
+            <i class="fa-brands fa-tiktok"></i>
+          </a>
+        </div>
+        <p class="text-xs text-muted">Download the app</p>
+        <div class="flex gap-2 mt-2">
+          <a href="#" class="px-3 py-1.5 bg-card border border-border rounded-lg text-xs text-muted hover:text-fg transition-colors">
+            <i class="fa-brands fa-apple mr-1"></i> iOS
+          </a>
+          <a href="#" class="px-3 py-1.5 bg-card border border-border rounded-lg text-xs text-muted hover:text-fg transition-colors">
+            <i class="fa-brands fa-google-play mr-1"></i> Android
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="border-t border-border pt-8 flex flex-col sm:flex-row justify-between items-center gap-4">
+      <p class="text-xs text-muted">&copy; 2025 Flamebite. All rights reserved.</p>
+      <div class="flex gap-6">
+        <a href="#" class="text-xs text-muted hover:text-fg transition-colors">Privacy Policy</a>
+        <a href="#" class="text-xs text-muted hover:text-fg transition-colors">Terms of Service</a>
+        <a href="#" class="text-xs text-muted hover:text-fg transition-colors">Cookies</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ==================== CART DRAWER ==================== -->
+<div class="cart-overlay" id="cartOverlay"></div>
+<aside class="cart-drawer" id="cartDrawer" role="dialog" aria-label="Shopping cart">
+  <div class="flex items-center justify-between p-6 border-b border-border">
+    <h3 class="font-display text-xl">Your Cart</h3>
+    <button id="cartClose" class="w-10 h-10 rounded-xl hover:bg-card transition-colors flex items-center justify-center" aria-label="Close cart">
+      <i class="fa-solid fa-xmark text-muted"></i>
+    </button>
+  </div>
+
+  <div id="cartItems" class="flex-1 overflow-y-auto p-6 space-y-4">
+    <!-- Populated by JS -->
+  </div>
+
+  <div id="cartEmpty" class="flex-1 flex flex-col items-center justify-center p-6">
+    <i class="fa-solid fa-bag-shopping text-4xl text-border mb-4"></i>
+    <p class="text-muted text-sm mb-1">Your cart is empty</p>
+    <p class="text-muted/50 text-xs">Browse the menu and add something delicious</p>
+  </div>
+
+  <div id="cartFooter" class="hidden border-t border-border p-6 space-y-4">
+    <div class="space-y-2">
+      <div class="flex justify-between text-sm">
+        <span class="text-muted">Subtotal</span>
+        <span id="cartSubtotal" class="font-medium">$0.00</span>
+      </div>
+      <div class="flex justify-between text-sm">
+        <span class="text-muted">Delivery Fee</span>
+        <span class="font-medium text-green">Free</span>
+      </div>
+      <div class="h-px bg-border"></div>
+      <div class="flex justify-between">
+        <span class="font-semibold">Total</span>
+        <span id="cartTotal" class="font-bold text-accent text-lg">$0.00</span>
+      </div>
+    </div>
+    <button id="checkoutBtn" class="w-full py-3.5 bg-accent hover:bg-accentHover text-white font-bold text-sm rounded-xl transition-colors">
+      Checkout
+    </button>
+  </div>
+</aside>
+
+<!-- ==================== TOAST CONTAINER ==================== -->
+<div class="toast-container" id="toastContainer"></div>
+
+<script>
+// ==================== DATA ====================
+const foodItems = [
+  { id: 1, name: 'Smash Burger Deluxe', desc: 'Double patty, caramelized onions, house sauce', price: 14.99, cat: 'burger', img: 'https://picsum.photos/seed/smashburg/600/400.jpg', rating: 4.8, restaurant: 'The Grill House', time: '18 min' },
+  { id: 2, name: 'Truffle Mushroom Pizza', desc: 'Wild mushrooms, truffle oil, mozzarella, arugula', price: 19.99, cat: 'pizza', img: 'https://picsum.photos/seed/trufflepizza/600/400.jpg', rating: 4.9, restaurant: 'Napoli Fire', time: '25 min' },
+  { id: 3, name: 'Salmon Nigiri Set', desc: '8 pieces of premium Atlantic salmon nigiri', price: 22.50, cat: 'sushi', img: 'https://picsum.photos/seed/nigiri88/600/400.jpg', rating: 4.7, restaurant: 'Sakura Sushi', time: '22 min' },
+  { id: 4, name: 'Street Tacos Platter', desc: 'Carne asada, carnitas, chicken — 6 tacos with sides', price: 16.50, cat: 'mexican', img: 'https://picsum.photos/seed/tacos55/600/400.jpg', rating: 4.6, restaurant: 'Casa Fuego', time: '20 min' },
+  { id: 5, name: 'Caesar Salad Supreme', desc: 'Romaine, parmesan crisps, anchovy dressing, croutons', price: 11.99, cat: 'salad', img: 'https://picsum.photos/seed/caesar33/600/400.jpg', rating: 4.4, restaurant: 'Green Kitchen', time: '12 min' },
+  { id: 6, name: 'Molten Lava Cake', desc: 'Warm chocolate center, vanilla bean ice cream', price: 9.99, cat: 'dessert', img: 'https://picsum.photos/seed/lavacake/600/400.jpg', rating: 4.9, restaurant: 'Sweet Ember', time: '15 min' },
+  { id: 7, name: 'Wagyu Cheeseburger', desc: 'A5 wagyu, aged cheddar, brioche bun, truffle mayo', price: 24.99, cat: 'burger', img: 'https://picsum.photos/seed/wagyuburg/600/400.jpg', rating: 4.9, restaurant: 'The Grill House', time: '22 min' },
+  { id: 8, name: 'Pepperoni Supreme', desc: 'Double pepperoni, extra cheese, marinara', price: 16.99, cat: 'pizza', img: 'https://picsum.photos/seed/pepperoni22/600/400.jpg', rating: 4.5, restaurant: 'Napoli Fire', time: '20 min' },
+  { id: 9, name: 'Dragon Roll', desc: 'Shrimp tempura, avocado, eel sauce, tobiko', price: 18.99, cat: 'sushi', img: 'https://picsum.photos/seed/dragonroll/600/400.jpg', rating: 4.8, restaurant: 'Sakura Sushi', time: '20 min' },
+  { id: 10, name: 'Burrito Bowl', desc: 'Cilantro rice, black beans, grilled chicken, guac', price: 13.99, cat: 'mexican', img: 'https://picsum.photos/seed/burritobowl/600/400.jpg', rating: 4.5, restaurant: 'Casa Fuego', time: '15 min' },
+  { id: 11, name: 'Acai Power Bowl', desc: 'Acai, granola, banana, berries, coconut flakes', price: 12.50, cat: 'salad', img: 'https://picsum.photos/seed/acaibowl/600/400.jpg', rating: 4.6, restaurant: 'Green Kitchen', time: '10 min' },
+  { id: 12, name: 'Tiramisu Classico', desc: 'Espresso-soaked ladyfingers, mascarpone, cocoa', price: 8.99, cat: 'dessert', img: 'https://picsum.photos/seed/tiramisu44/600/400.jpg', rating: 4.7, restaurant: 'Sweet Ember', time: '12 min' },
+  { id: 13, name: 'Matcha Latte', desc: 'Ceremonial grade matcha, oat milk, honey', price: 6.50, cat: 'drinks', img: 'https://picsum.photos/seed/matchalatte/600/400.jpg', rating: 4.5, restaurant: 'Brew Lab', time: '8 min' },
+  { id: 14, name: 'BBQ Bacon Burger', desc: 'Smoky BBQ sauce, crispy bacon, onion rings', price: 16.99, cat: 'burger', img: 'https://picsum.photos/seed/bbqburger/600/400.jpg', rating: 4.7, restaurant: 'The Grill House', time: '20 min' },
+  { id: 15, name: 'Margherita Classica', desc: 'San Marzano tomatoes, fresh mozzarella, basil', price: 14.99, cat: 'pizza', img: 'https://picsum.photos/seed/margherita7/600/400.jpg', rating: 4.6, restaurant: 'Napoli Fire', time: '18 min' },
+  { id: 16, name: 'Spicy Tuna Crunch', desc: 'Spicy tuna, crispy tempura flakes, sriracha', price: 15.99, cat: 'sushi', img: 'https://picsum.photos/seed/spicytuna/600/400.jpg', rating: 4.7, restaurant: 'Sakura Sushi', time: '18 min' },
+];
+
+const restaurants = [
+  { name: 'The Grill House', img: 'https://picsum.photos/seed/grillhouse/800/400.jpg', rating: 4.8, reviews: 1240, tags: ['Burgers', 'American'], delivery: '18-25 min', minOrder: '$10' },
+  { name: 'Napoli Fire', img: 'https://picsum.photos/seed/napolifire/800/400.jpg', rating: 4.7, reviews: 980, tags: ['Pizza', 'Italian'], delivery: '20-30 min', minOrder: '$12' },
+  { name: 'Sakura Sushi', img: 'https://picsum.photos/seed/sakurasushi/800/400.jpg', rating: 4.8, reviews: 1560, tags: ['Sushi', 'Japanese'], delivery: '20-28 min', minOrder: '$15' },
+  { name: 'Casa Fuego', img: 'https://picsum.photos/seed/casafuego/800/400.jpg', rating: 4.6, reviews: 720, tags: ['Mexican', 'Tacos'], delivery: '15-22 min', minOrder: '$8' },
+  { name: 'Green Kitchen', img: 'https://picsum.photos/seed/greenkitchen/800/400.jpg', rating: 4.5, reviews: 540, tags: ['Healthy', 'Salads'], delivery: '10-15 min', minOrder: '$8' },
+  { name: 'Sweet Ember', img: 'https://picsum.photos/seed/sweetember/800/400.jpg', rating: 4.8, reviews: 890, tags: ['Desserts', 'Bakery'], delivery: '12-18 min', minOrder: '$5' },
+];
+
+// ==================== STATE ====================
+let cart = [];
+let activeCat = 'all';
+
+// ==================== RENDER FOOD GRID ====================
+function renderFoodGrid(cat) {
+  const grid = document.getElementById('foodGrid');
+  const empty = document.getElementById('emptyState');
+  const filtered = cat === 'all' ? foodItems : foodItems.filter(f => f.cat === cat);
+
+  if (filtered.length === 0) {
+    grid.innerHTML = '';
+    empty.classList.remove('hidden');
+    return;
+  }
+  empty.classList.add('hidden');
+
+  grid.innerHTML = filtered.map(item => {
+    const inCart = cart.find(c => c.id === item.id);
+    return `
+      <div class="food-card reveal visible bg-card rounded-2xl border border-border overflow-hidden flex flex-col">
+        <div class="relative h-48 overflow-hidden">
+          <img src="${item.img}" alt="${item.name}" class="food-img w-full h-full object-cover" loading="lazy">
+          <div class="absolute top-3 left-3 px-2.5 py-1 bg-base/70 backdrop-blur-md rounded-lg text-[11px] font-semibold text-fg flex items-center gap-1">
+            <i class="fa-solid fa-star text-warm text-[9px]"></i>${item.rating}
+          </div>
+          <div class="absolute top-3 right-3 px-2.5 py-1 bg-base/70 backdrop-blur-md rounded-lg text-[11px] text-muted">
+            <i class="fa-regular fa-clock mr-1"></i>${item.time}
+          </div>
+        </div>
+        <div class="p-4 flex flex-col flex-1">
+          <div class="text-[11px] text-muted mb-1">${item.restaurant}</div>
+          <h3 class="font-semibold text-fg text-sm mb-1 leading-tight">${item.name}</h3>
+          <p class="text-xs text-muted/70 mb-4 flex-1 leading-relaxed">${item.desc}</p>
+          <div class="flex items-center justify-between">
+            <span class="text-accent font-bold text-lg">$${item.price.toFixed(2)}</span>
+            ${inCart
+              ? `<div class="flex items-center gap-2">
+                  <button class="qty-btn" onclick="changeQty(${item.id}, -1)"><i class="fa-solid fa-minus text-[10px]"></i></button>
+                  <span class="text-sm font-bold w-5 text-center">${inCart.qty}</span>
+                  <button class="qty-btn" onclick="changeQty(${item.id}, 1)"><i class="fa-solid fa-plus text-[10px]"></i></button>
+                </div>`
+              : `<button onclick="addToCart(${item.id})" class="flex items-center gap-2 px-4 py-2 bg-accent hover:bg-accentHover text-white text-xs font-bold rounded-xl transition-colors">
+                  <i class="fa-solid fa-plus text-[10px]"></i>Add
+                </button>`
+            }
+          </div>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+// ==================== RENDER RESTAURANTS ====================
+function renderRestaurants() {
+  const grid = document.getElementById('restGrid');
+  grid.innerHTML = restaurants.map(r => `
+    <div class="reveal food-card bg-card rounded-2xl border border-border overflow-hidden">
+      <div class="relative h-44 overflow-hidden">
+        <img src="${r.img}" alt="${r.name}" class="food-img w-full h-full object-cover" loading="lazy">
+        <div class="absolute inset-0 bg-gradient-to-t from-card/90 via-transparent to-transparent"></div>
+        <div class="absolute bottom-3 left-4 right-4 flex items-end justify-between">
+          <h3 class="font-display text-lg text-fg">${r.name}</h3>
+          <div class="flex items-center gap-1 px-2 py-0.5 bg-base/70 backdrop-blur-md rounded-lg text-xs font-semibold text-fg">
+            <i class="fa-solid fa-star text-warm text-[10px]"></i>${r.rating}
+          </div>
+        </div>
+      </div>
+      <div class="p-4 flex items-center justify-between">
+        <div class="flex gap-2">
+          ${r.tags.map(t => `<span class="rest-tag bg-accent/10 text-accent">${t}</span>`).join('')}
+        </div>
+        <div class="text-xs text-muted">${r.delivery}</div>
+      </div>
+      <div class="px-4 pb-4">
+        <div class="flex items-center justify-between text-xs text-muted/60 pt-3 border-t border-border">
+          <span>${r.reviews.toLocaleString()} reviews</span>
+          <span>Min. ${r.minOrder}</span>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+// ==================== CART LOGIC ====================
+function addToCart(id) {
+  const item = foodItems.find(f => f.id === id);
+  if (!item) return;
+  const existing = cart.find(c => c.id === id);
+  if (existing) {
+    existing.qty++;
+  } else {
+    cart.push({ ...item, qty: 1 });
+  }
+  updateCartUI();
+  renderFoodGrid(activeCat);
+  showToast(`${item.name} added to cart`);
+  pulseBadge();
+}
+
+function changeQty(id, delta) {
+  const item = cart.find(c => c.id === id);
+  if (!item) return;
+  item.qty += delta;
+  if (item.qty <= 0) {
+    cart = cart.filter(c => c.id !== id);
+  }
+  updateCartUI();
+  renderFoodGrid(activeCat);
+}
+
+function removeFromCart(id) {
+  const item = cart.find(c => c.id === id);
+  cart = cart.filter(c => c.id !== id);
+  updateCartUI();
+  renderFoodGrid(activeCat);
+  if (item) showToast(`${item.name} removed`, 'remove');
+}
+
+function updateCartUI() {
+  const badge = document.getElementById('cartBadge');
+  const items = document.getElementById('cartItems');
+  const empty = document.getElementById('cartEmpty');
+  const footer = document.getElementById('cartFooter');
+  const totalCount = cart.reduce((s, c) => s + c.qty, 0);
+  const subtotal = cart.reduce((s, c) => s + c.price * c.qty, 0);
+
+  // Badge
+  if (totalCount > 0) {
+    badge.textContent = totalCount;
+    badge.classList.remove('hidden');
+  } else {
+    badge.classList.add('hidden');
+  }
+
+  // Cart drawer content
+  if (cart.length === 0) {
+    items.classList.add('hidden');
+    empty.classList.remove('hidden');
+    footer.classList.add('hidden');
+  } else {
+    items.classList.remove('hidden');
+    empty.classList.add('hidden');
+    footer.classList.remove('hidden');
+
+    items.innerHTML = cart.map(c => `
+      <div class="flex gap-4 p-3 bg-card rounded-xl border border-border">
+        <img src="${c.img}" alt="${c.name}" class="w-16 h-16 rounded-lg object-cover flex-shrink-0">
+        <div class="flex-1 min-w-0">
+          <h4 class="text-sm font-semibold text-fg truncate">${c.name}</h4>
+          <div class="text-[11px] text-muted mb-2">${c.restaurant}</div>
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <button class="qty-btn" onclick="changeQty(${c.id}, -1)"><i class="fa-solid fa-minus text-[10px]"></i></button>
+              <span class="text-xs font-bold w-4 text-center">${c.qty}</span>
+              <button class="qty-btn" onclick="changeQty(${c.id}, 1)"><i class="fa-solid fa-plus text-[10px]"></i></button>
+            </div>
+            <span class="text-sm font-bold text-accent">$${(c.price * c.qty).toFixed(2)}</span>
+          </div>
+        </div>
+        <button onclick="removeFromCart(${c.id})" class="self-start p-1 text-muted hover:text-red-400 transition-colors" aria-label="Remove item">
+          <i class="fa-solid fa-trash-can text-xs"></i>
+        </button>
+      </div>
+    `).join('');
+
+    document.getElementById('cartSubtotal').textContent = `$${subtotal.toFixed(2)}`;
+    document.getElementById('cartTotal').textContent = `$${subtotal.toFixed(2)}`;
+  }
+}
+
+function pulseBadge() {
+  const badge = document.getElementById('cartBadge');
+  badge.classList.remove('badge-pulse');
+  void badge.offsetWidth; // reflow
+  badge.classList.add('badge-pulse');
+}
+
+// ==================== CART DRAWER OPEN/CLOSE ====================
+function openCart() {
+  document.getElementById('cartOverlay').classList.add('open');
+  document.getElementById('cartDrawer').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeCart() {
+  document.getElementById('cartOverlay').classList.remove('open');
+  document.getElementById('cartDrawer').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+document.getElementById('cartBtn').addEventListener('click', openCart);
+document.getElementById('cartClose').addEventListener('click', closeCart);
+document.getElementById('cartOverlay').addEventListener('click', closeCart);
+
+// ==================== TOAST ====================
+function showToast(msg, type = 'add') {
+  const container = document.getElementById('toastContainer');
+  const toast = document.createElement('div');
+  toast.className = 'toast';
+  const icon = type === 'add' ? 'fa-check-circle' : 'fa-circle-minus';
+  const iconColor = type === 'add' ? 'text-green' : 'text-red-400';
+  toast.innerHTML = `<i class="fa-solid ${icon} ${iconColor}"></i>${msg}`;
+  container.appendChild(toast);
+  setTimeout(() => toast.remove(), 2500);
+}
+
+// ==================== CATEGORY FILTERING ====================
+document.getElementById('catContainer').addEventListener('click', (e) => {
+  const pill = e.target.closest('.cat-pill');
+  if (!pill) return;
+  document.querySelectorAll('.cat-pill').forEach(p => p.classList.remove('active'));
+  pill.classList.add('active');
+  activeCat = pill.dataset.cat;
+  renderFoodGrid(activeCat);
+});
+
+// ==================== SEARCH ====================
+document.getElementById('heroSearch').addEventListener('input', (e) => {
+  const q = e.target.value.toLowerCase().trim();
+  if (!q) {
+    activeCat = 'all';
+    document.querySelectorAll('.cat-pill').forEach(p => p.classList.remove('active'));
+    document.querySelector('[data-cat="all"]').classList.add('active');
+    renderFoodGrid('all');
+    return;
+  }
+  const grid = document.getElementById('foodGrid');
+  const empty = document.getElementById('emptyState');
+  const filtered = foodItems.filter(f =>
+    f.name.toLowerCase().includes(q) ||
+    f.desc.toLowerCase().includes(q) ||
+    f.restaurant.toLowerCase().includes(q) ||
+    f.cat.toLowerCase().includes(q)
+  );
+  empty.classList.toggle('hidden', filtered.length > 0);
+  if (filtered.length === 0) {
+    grid.innerHTML = '';
+    return;
+  }
+  // Reuse render logic with custom filter
+  grid.innerHTML = filtered.map(item => {
+    const inCart = cart.find(c => c.id === item.id);
+    return `
+      <div class="food-card bg-card rounded-2xl border border-border overflow-hidden flex flex-col">
+        <div class="relative h-48 overflow-hidden">
+          <img src="${item.img}" alt="${item.name}" class="food-img w-full h-full object-cover" loading="lazy">
+          <div class="absolute top-3 left-3 px-2.5 py-1 bg-base/70 backdrop-blur-md rounded-lg text-[11px] font-semibold text-fg flex items-center gap-1">
+            <i class="fa-solid fa-star text-warm text-[9px]"></i>${item.rating}
+          </div>
+          <div class="absolute top-3 right-3 px-2.5 py-1 bg-base/70 backdrop-blur-md rounded-lg text-[11px] text-muted">
+            <i class="fa-regular fa-clock mr-1"></i>${item.time}
+          </div>
+        </div>
+        <div class="p-4 flex flex-col flex-1">
+          <div class="text-[11px] text-muted mb-1">${item.restaurant}</div>
+          <h3 class="font-semibold text-fg text-sm mb-1 leading-tight">${item.name}</h3>
+          <p class="text-xs text-muted/70 mb-4 flex-1 leading-relaxed">${item.desc}</p>
+          <div class="flex items-center justify-between">
+            <span class="text-accent font-bold text-lg">$${item.price.toFixed(2)}</span>
+            ${inCart
+              ? `<div class="flex items-center gap-2">
+                  <button class="qty-btn" onclick="changeQty(${item.id}, -1)"><i class="fa-solid fa-minus text-[10px]"></i></button>
+                  <span class="text-sm font-bold w-5 text-center">${inCart.qty}</span>
+                  <button class="qty-btn" onclick="changeQty(${item.id}, 1)"><i class="fa-solid fa-plus text-[10px]"></i></button>
+                </div>`
+              : `<button onclick="addToCart(${item.id})" class="flex items-center gap-2 px-4 py-2 bg-accent hover:bg-accentHover text-white text-xs font-bold rounded-xl transition-colors">
+                  <i class="fa-solid fa-plus text-[10px]"></i>Add
+                </button>`
+            }
+          </div>
+        </div>
+      </div>
+    `;
+  }).join('');
+});
+
+// ==================== NEWSLETTER ====================
+document.getElementById('subscribeBtn').addEventListener('click', () => {
+  const input = document.getElementById('emailInput');
+  const msg = document.getElementById('emailMsg');
+  const email = input.value.trim();
+  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    msg.textContent = 'Please enter a valid email address';
+    msg.className = 'mt-3 text-sm text-red-400';
+    msg.classList.remove('hidden');
+    return;
+  }
+  msg.textContent = 'Welcome aboard! Check your inbox for a surprise.';
+  msg.className = 'mt-3 text-sm text-green';
+  msg.classList.remove('hidden');
+  input.value = '';
+});
+
+// ==================== CHECKOUT ====================
+document.getElementById('checkoutBtn').addEventListener('click', () => {
+  if (cart.length === 0) return;
+  const total = cart.reduce((s, c) => s + c.price * c.qty, 0);
+  closeCart();
+  cart = [];
+  updateCartUI();
+  renderFoodGrid(activeCat);
+  showToast(`Order placed! Total: $${total.toFixed(2)}`, 'add');
+});
+
+// ==================== MOBILE MENU ====================
+document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+  const menu = document.getElementById('mobileMenu');
+  menu.classList.toggle('hidden');
+  menu.classList.toggle('flex');
+});
+// Close mobile menu when clicking a link
+document.querySelectorAll('#mobileMenu a').forEach(a => {
+  a.addEventListener('click', () => {
+    document.getElementById('mobileMenu').classList.add('hidden');
+    document.getElementById('mobileMenu').classList.remove('flex');
+  });
+});
+
+// ==================== SCROLL REVEAL ====================
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+function observeReveals() {
+  document.querySelectorAll('.reveal:not(.visible)').forEach(el => observer.observe(el));
+}
+
+// ==================== INIT ====================
+renderFoodGrid('all');
+renderRestaurants();
+updateCartUI();
+
+// Delay observe to let DOM settle
+requestAnimationFrame(() => {
+  observeReveals();
+});
+
+// Re-observe after category change
+const origRender = renderFoodGrid;
+renderFoodGrid = function(cat) {
+  origRender(cat);
+  requestAnimationFrame(observeReveals);
+};
+</script>
+</body>
+</html>

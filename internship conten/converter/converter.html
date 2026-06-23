@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculator - Unit Converter</title>
+  <!-- SEO & Meta Tags -->
+  <meta name="description" content="Windows 11 inspired Fluent-designed unit and currency converter calculator."> 
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="converter.css?v=3">
+</head>
+<body>
+  <!-- Window Container representing the desktop environment -->
+  <div class="window-frame">
+    <!-- Window Titlebar -->
+    <div class="window-titlebar">
+      <div class="titlebar-info">
+        <i class="fa-solid fa-calculator titlebar-icon"></i>
+        <span>Calculator</span>
+      </div>
+      <div class="titlebar-controls">
+        <button class="control-btn" id="theme-toggle-btn" title="Toggle Theme">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+      </div>
+    </div>
+    <!-- Window Main Area -->
+    <div class="window-body">
+      <!-- Left Slide Sidebar / Drawer -->
+      <nav class="sidebar-drawer" id="sidebar-drawer">
+        <div class="sidebar-drawer-header">
+          <button class="menu-toggle-btn" id="menu-close" aria-label="Close Navigation Menu">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+          <span class="sidebar-drawer-title">Calculator</span>
+        </div>
+        <div class="sidebar-section-title">Converter</div>
+        <ul class="sidebar-nav-list">
+          <li class="sidebar-nav-item active" data-cat="currency">
+            <i class="fa-solid fa-coins sidebar-nav-icon"></i>
+            <span>Currency</span>
+          </li>
+          <li class="sidebar-nav-item" data-cat="distances">
+            <i class="fa-solid fa-ruler-horizontal sidebar-nav-icon"></i>
+            <span>Length</span>
+          </li>
+          <li class="sidebar-nav-item" data-cat="weight">
+            <i class="fa-solid fa-weight-hanging sidebar-nav-icon"></i>
+            <span>Weight and Mass</span>
+          </li>
+          <li class="sidebar-nav-item" data-cat="temperature">
+            <i class="fa-solid fa-temperature-half sidebar-nav-icon"></i>
+            <span>Temperature</span>
+          </li>
+          <li class="sidebar-nav-item" data-cat="speed">
+            <i class="fa-solid fa-gauge-high sidebar-nav-icon"></i>
+            <span>Speed</span>
+          </li>
+        </ul>
+      </nav>
+      <!-- Sidebar overlay backdrop -->
+      <div class="sidebar-overlay" id="sidebar-overlay"></div>
+      <!-- Main Content Area -->
+      <div class="main-content">
+        <!-- App Header -->
+        <header class="app-header">
+          <button class="menu-toggle-btn" id="menu-toggle" aria-label="Open Navigation Menu">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+          <h1 class="category-title" id="active-category-title">Currency</h1>
+        </header>
+        <!-- Main Converter Layout -->
+        <div class="converter-layout">
+          <!-- From Value Row -->
+          <div class="value-row active-row" id="from-row">
+            <div class="value-display-wrapper">
+              <span class="unit-symbol" id="from-symbol">$</span>
+              <div class="value-text" id="from-value">0</div>
+            </div>
+            <button class="unit-picker-btn" id="from-picker-trigger">
+              <span id="from-unit-name">United States - Dollar</span>
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+          </div>
+          <!-- To Value Row -->
+          <div class="value-row" id="to-row">
+            <div class="value-display-wrapper">
+              <span class="unit-symbol" id="to-symbol">₹</span>
+              <div class="value-text" id="to-value">0</div>
+            </div>
+            <button class="unit-picker-btn" id="to-picker-trigger">
+              <span id="to-unit-name">India - Rupee</span>
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+          </div>
+          <!-- Exchange Rate & Updates -->
+          <div class="rate-info-container" id="rate-info-container">
+            <div class="rate-conversion-scale" id="rate-scale">1 USD = 94.6525 INR</div>
+            <div class="rate-timestamp" id="rate-timestamp">Updated 16-06-2026 13:17</div>
+            <button class="update-rates-link" id="update-rates-btn">Update rates</button>
+          </div>
+          <!-- Keypad Grid (3-columns layout) -->
+          <div class="keypad-grid">
+            <!-- Row 1 -->
+            <button class="keypad-btn secondary-btn" id="key-sign" disabled></button>
+            <button class="keypad-btn secondary-btn" id="key-ce">CE</button>
+            <button class="keypad-btn secondary-btn" id="key-backspace" aria-label="Backspace">
+              <i class="fa-solid fa-delete-left"></i>
+            </button>
+            <!-- Row 2 -->
+            <button class="keypad-btn numeric-btn" data-val="7">7</button>
+            <button class="keypad-btn numeric-btn" data-val="8">8</button>
+            <button class="keypad-btn numeric-btn" data-val="9">9</button>
+            <!-- Row 3 -->
+            <button class="keypad-btn numeric-btn" data-val="4">4</button>
+            <button class="keypad-btn numeric-btn" data-val="5">5</button>
+            <button class="keypad-btn numeric-btn" data-val="6">6</button>
+            <!-- Row 4 -->
+            <button class="keypad-btn numeric-btn" data-val="1">1</button>
+            <button class="keypad-btn numeric-btn" data-val="2">2</button>
+            <button class="keypad-btn numeric-btn" data-val="3">3</button>
+            <!-- Row 5 -->
+            <button class="keypad-btn secondary-btn" id="key-neg" disabled></button>
+            <button class="keypad-btn numeric-btn" data-val="0">0</button>
+            <button class="keypad-btn numeric-btn" data-val=".">.</button>
+          </div>
+        </div>
+      </div>
+      <!-- Unit Selector Dropdown Flyout Panel -->
+      <div class="unit-flyout" id="unit-flyout">
+        <div class="flyout-header">
+          <span class="flyout-title">Select unit</span>
+          <button class="flyout-close-btn" id="flyout-close" aria-label="Close unit selector">&times;</button>
+        </div>
+        <ul class="flyout-list" id="flyout-list">
+          <!-- Populated dynamically via javascript -->
+        </ul>
+      </div>
+    </div>
+  </div>
+  <!-- Javascript -->
+  <script src="converter.js?v=3"></script>
+</body>
+</html>

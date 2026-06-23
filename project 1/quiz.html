@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Simple Quiz App</title>
+  <style>
+    body{
+      margin:0;
+      font-family:Arial, sans-serif;
+      background:linear-gradient(135deg,#84fab0,#8fd3f4);
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      min-height:100vh;
+    }
+    .quiz-container{
+      background:#fff;
+      padding:24px 28px;
+      border-radius:12px;
+      box-shadow:0 8px 20px rgba(0,0,0,0.2);
+      width:100%;
+      max-width:480px;
+    }
+    h1{
+      text-align:center;
+      margin-top:0;
+    }
+    .question{
+      font-size:1.2rem;
+      margin:16px 0;
+    }
+    .choices{
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+    }
+    button.choice{
+      padding:10px 14px;
+      font-size:1rem;
+      border:none;
+      border-radius:8px;
+      background:#eee;
+      cursor:pointer;
+      transition:background 0.2s;
+      text-align:left;
+    }
+    button.choice:hover{
+      background:#d0eaff;
+    }
+    .next-btn{
+      margin-top:20px;
+      padding:10px 18px;
+      font-size:1rem;
+      border:none;
+      border-radius:8px;
+      background:#3b82f6;
+      color:white;
+      cursor:pointer;
+      display:none;
+    }
+    .result{
+      text-align:center;
+      font-size:1.2rem;
+      margin-top:20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="quiz-container">
+    <h1>Quiz App</h1>
+    <div id="quiz">
+      <div class="question" id="question">Question text</div>
+      <div class="choices" id="choices"></div>
+      <button class="next-btn" id="next-btn">Next</button>
+    </div>
+    <div class="result" id="result"></div>
+  </div>
+
+  <script>
+    // ===== Questions Array =====
+    const questions = [
+      {
+        question: "What does HTML stand for?",
+        answers: [
+          { text: "Hyperlinks and Text Markup Language", correct: false },
+          { text: "Hyper Text Markup Language", correct: true },
+          { text: "Home Tool Markup Language", correct: false },
+          { text: "Hyper Text Makeup Language", correct: false }
+        ]
+      },
+      {
+        question: "Which language runs in a web browser?",
+        answers: [
+          { text: "Java", correct: false },
+          { text: "C", correct: false },
+          { text: "Python", correct: false },
+          { text: "JavaScript", correct: true }
+        ]
+      },
+      {
+        question: "What year was JavaScript launched?",
+        answers: [
+          { text: "1996", correct: false },
+          { text: "1995", correct: true },
+          { text: "1994", correct: false },
+          { text: "none of the above", correct: false }
+        ]
+      }
+    ];
+
+    // ===== Variables & Elements =====
+    const questionEl = document.getElementById("question");
+    const choicesEl  = document.getElementById("choices");
+    const nextBtn    = document.getElementById("next-btn");
+    const resultEl   = document.getElementById("result");
+
+    let currentIndex = 0;
+    let score = 0;
+
+    // ===== Load a Question =====
+    function showQuestion() {
+      resetState();
+      const current = questions[currentIndex];
+      questionEl.textContent = `${currentIndex + 1}. ${current.question}`;
+
+      current.answers.forEach(answer => {
+        const btn = document.createElement("button");
+        btn.textContent = answer.text;
+        btn.classList.add("choice");
+        btn.dataset.correct = answer.correct;
+        btn.addEventListener("click", selectAnswer);
+        choicesEl.appendChild(btn);
+      });
+    }
+
+    // ===== Reset for next question =====
+    function resetState() {
+      nextBtn.style.display = "none";
+      while (choicesEl.firstChild) {
+        choicesEl.removeChild(choicesEl.firstChild);
+      }
+    }
+
+    // ===== Handle Answer Selection =====
+    function selectAnswer(e) {
+      const selected = e.target;
+      const correct = selected.dataset.correct === "true";
+      if (correct) {
+        score++;
+        selected.style.background = "#a7f3d0"; // green
+      } else {
+        selected.style.background = "#fecaca"; // red
+      }
+      // show correct answer
+      Array.from(choicesEl.children).forEach(button => {
+        if (button.dataset.correct === "true") {
+          button.style.background = "#a7f3d0";
+        }
+        button.disabled = true;
+      });
+      nextBtn.style.display = "block";
+    }
+
+    // ===== Show Result =====
+    function showResult() {
+      questionEl.style.display = "none";
+      choicesEl.style.display = "none";
+      nextBtn.style.display = "none";
+      resultEl.textContent = `You scored ${score} out of ${questions.length}!`;
+    }
+
+    // ===== Next Button =====
+    nextBtn.addEventListener("click", () => {
+      currentIndex++;
+      if (currentIndex < questions.length) {
+        showQuestion();
+      } else {
+        showResult();
+      }
+    });
+
+    // Start the quiz
+    showQuestion();
+  </script>
+</body>
+</html>

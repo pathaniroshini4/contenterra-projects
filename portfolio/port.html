@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pathani Roshini - Portfolio</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="port.css">
+</head>
+
+<body>
+    <!-- Simple Grid Overlay Background -->
+    <div class="grid-overlay"></div>
+
+    <!-- Ambient Glow Blobs Background -->
+    <div class="ambient-glow">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="scroll-progress-container">
+            <div class="scroll-progress" id="scrollProgress"></div>
+        </div>
+        <div class="nav-container">
+            <a href="#home" class="nav-logo">PR</a>
+            <div class="nav-links" id="navLinks">
+                <a href="#home" class="nav-link active">HOME</a>
+                <a href="#about" class="nav-link">ABOUT</a>
+                <a href="#experience" class="nav-link">EXPERIENCE</a>
+                <a href="#projects" class="nav-link">PROJECTS</a>
+                <a href="#skills" class="nav-link" >SKILLS</a>
+                <a href="#certificates" class="nav-link">CERTIFICATES</a>
+                <a href="#education" class="nav-link">EDUCATION</a>
+                <div class="dropdown">
+                    <button class="dropdown-btn nav-link">MORE OPTIONS <i data-lucide="chevron-down"
+                            class="dropdown-icon"></i></button>
+                    <div class="dropdown-content">
+                        <a href="#languages">Languages</a>
+                        <a href="#strengths">Strengths</a>
+                    </div>
+                </div>
+            </div>
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+                <i data-lucide="menu"></i>
+            </button>
+        </div>
+    </nav>
+
+    <div class="portfolio-container" id="home">
+        <!-- Header Section -->
+        <header class="portfolio-header glass-card">
+            <div class="profile-section">
+                <div class="profile-pic-wrapper">
+                    <!-- Profile picture, fallback to user icon if missing -->
+                    <img src="profile.jpg" alt="Pathani Roshini" class="profile-pic"
+                        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="profile-fallback" style="display: none;">
+                        <i data-lucide="user" class="fallback-icon"></i>
+                    </div>
+                </div>
+                <div class="profile-info">
+                    <h1 class="user-name">PATHANI ROSHINI</h1>
+                    <p class="user-role">WEB DEVELOPMENT</p>
+                    <div class="contact-grid">
+                        <!-- Email -->
+                        <div class="contact-item contact-email">
+                            <i data-lucide="mail"></i>
+                            <a href="mailto:pathaniroshini@gmail.com" target="_blank"
+                                title="Send email via Gmail">pathaniroshini@gmail.com</a>
+                        </div>
+                        <!-- LinkedIn -->
+                        <div class="contact-item contact-linkedin">
+                            <img src="linkedin.png" alt="LinkedIn" class="contact-icon-img">
+                            <a href="https://www.linkedin.com/in/pathani-roshini-135173296"
+                                target="_blank">LinkedIn</a>
+                        </div>
+                        <!-- GitHub -->
+                        <div class="contact-item contact-github">
+                            <img src="github.png" alt="GitHub" class="contact-icon-img">
+                            <a href="https://github.com/pathaniroshini4" target="_blank">GitHub</a>
+                        </div>
+                        <!-- Phone -->
+                        <div class="contact-item contact-phone">
+                            <i data-lucide="phone"></i>
+                            <a href="tel:7842444908">7842444908</a>
+                        </div>
+                        <!-- Location -->
+                        <div class="contact-item contact-location">
+                            <i data-lucide="map-pin"></i>
+                            <a href="https://maps.google.com/?q=Andhra+Pradesh+India" target="_blank">Andhra Pradesh, India</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Portfolio Content -->
+        <div class="portfolio-sections-wrapper">
+                <!-- About / Summary Section -->
+                <section class="portfolio-section glass-card" id="about">
+                    <h2 class="section-title"><i data-lucide="user"></i> ABOUT</h2>
+                    <p class="section-content text-highlight">
+                        Enthusiastic and detail-oriented IT graduate looking for an entry-level Software engineering position
+                        where I can apply my skills in HTML, CSS, JavaScript, React.js, and Python, SQL to develop efficient and
+                        scalable web solutions.
+                    </p>
+                </section>
+
+                <!-- Experience Section -->
+                <section class="portfolio-section glass-card" id="experience">
+                    <h2 class="section-title"><i data-lucide="briefcase"></i> EXPERIENCE</h2>
+                    <div class="timeline">
+                        <!-- Experience Card 1 -->
+                        <div class="timeline-item">
+                            <div class="timeline-dot"></div>
+                            <div class="timeline-content">
+                                <div class="timeline-header">
+                                    <div>
+                                        <h3 class="role-name">Data Science Intern</h3>
+                                        <div class="company-wrapper">
+                                            <span class="company-name">Capabl</span>
+                                        </div>
+                                    </div>
+                                    <span class="date-badge">October 2023 – May 2025</span>
+                                </div>
+                                <ul class="job-details">
+                                    <li>Worked on real-world datasets to perform Exploratory Data Analysis (EDA).</li>
+                                    <li>Applied statistical methods to identify patterns and trends in data.</li>
+                                    <li>Prepared project documentation and presented analytical findings.</li>
+                                    <li>Developed practical knowledge in data cleaning, visualization, and interpretation.</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Experience Card 2 -->
+                        <div class="timeline-item">
+                            <div class="timeline-dot"></div>
+                            <div class="timeline-content">
+                                <div class="timeline-header">
+                                    <div>
+                                        <h3 class="role-name">Generative AI Intern</h3>
+                                        <div class="company-wrapper">
+                                            <span class="company-name">IIDT BlackBucks</span>
+                                        </div>
+                                    </div>
+                                    <span class="date-badge">May 2024 – July 2024</span>
+                                </div>
+                                <ul class="job-details">
+                                    <li>Worked on Generative AI-based projects and applications.</li>
+                                    <li>Developed sentiment analysis models using NLP techniques.</li>
+                                    <li>Gained hands-on experience in prompt engineering and AI model fine-tuning.</li>
+                                    <li>Explored advanced AI concepts and real-world implementation strategies.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Projects Section -->
+                <section class="portfolio-section glass-card" id="projects">
+                    <h2 class="section-title"><i data-lucide="folder-git-2"></i> PROJECTS</h2>
+                    <div class="projects-grid">
+                        <!-- Project 1 -->
+                        <div class="project-card">
+                            <div class="project-info">
+                                <h3 class="project-name">
+                                    <a href="https://github.com/pathaniroshini4" target="_blank"
+                                        class="project-link">
+                                        COVID-19 Exploratory Data Analysis <i data-lucide="external-link" class="inline-icon"></i>
+                                    </a>
+                                </h3>
+                                <p class="project-tech-header">Technologies: Python, Pandas, NumPy, Matplotlib</p>
+                                <ul class="project-bullets">
+                                    <li>Analyzed COVID-19 datasets to understand global pandemic trends.</li>
+                                    <li>Cleaned, organized, and processed large datasets.</li>
+                                    <li>Performed data visualization and generated analytical reports.</li>
+                                    <li>Extracted meaningful insights to answer key analytical questions.</li>
+                                </ul>
+                            </div>
+                            <div class="project-footer">
+                                <a href="https://github.com/pathaniroshini4" target="_blank" class="project-github-btn">
+                                    <i data-lucide="github"></i> View Project
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Project 2 -->
+                        <div class="project-card">
+                            <div class="project-info">
+                                <h3 class="project-name">
+                                    <a href="https://github.com/pathaniroshini4" target="_blank"
+                                        class="project-link">
+                                        Fake News Detection Using AI <i data-lucide="external-link" class="inline-icon"></i>
+                                    </a>
+                                </h3>
+                                <p class="project-tech-header">Technologies: Python, NLP, Machine Learning</p>
+                                <ul class="project-bullets">
+                                    <li>Built a machine learning model to identify and classify fake news articles.</li>
+                                    <li>Applied Natural Language Processing (NLP) techniques for text analysis.</li>
+                                    <li>Improved accuracy in news verification through automated classification.</li>
+                                    <li>Designed a system capable of detecting misleading information efficiently.</li>
+                                </ul>
+                            </div>
+                            <div class="project-footer">
+                                <a href="https://github.com/pathaniroshini4" target="_blank" class="project-github-btn">
+                                    <i data-lucide="github"></i> View Project
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Skills Section -->
+                <section class="portfolio-section glass-card" id="skills">
+                    <h2 class="section-title"><i data-lucide="code-2"></i> SKILLS</h2>
+                    <div class="skills-grid-creative">
+                        <!-- Skill 1: Python -->
+                        <div class="skill-card-creative skill-item" data-level="85">
+                            <div class="skill-card-header">
+                                <i data-lucide="terminal" class="skill-card-icon"></i>
+                                <span class="skill-card-group">Programming</span>
+                            </div>
+                            <h3 class="skill-card-name">Python</h3>
+                            <div class="skill-card-progress-wrap">
+                                <div class="progress-bar-container">
+                                    <div class="progress-bar"></div>
+                                </div>
+                                <span class="skill-card-percentage">85%</span>
+                            </div>
+                        </div>
+
+                        <!-- Skill 2: SQL -->
+                        <div class="skill-card-creative skill-item" data-level="80">
+                            <div class="skill-card-header">
+                                <i data-lucide="database" class="skill-card-icon"></i>
+                                <span class="skill-card-group">Programming</span>
+                            </div>
+                            <h3 class="skill-card-name">SQL</h3>
+                            <div class="skill-card-progress-wrap">
+                                <div class="progress-bar-container">
+                                    <div class="progress-bar"></div>
+                                </div>
+                                <span class="skill-card-percentage">80%</span>
+                            </div>
+                        </div>
+
+                        <!-- Skill 3: HTML & CSS -->
+                        <div class="skill-card-creative skill-item" data-level="90">
+                            <div class="skill-card-header">
+                                <i data-lucide="layers" class="skill-card-icon"></i>
+                                <span class="skill-card-group">Web Tech</span>
+                            </div>
+                            <h3 class="skill-card-name">HTML & CSS</h3>
+                            <div class="skill-card-progress-wrap">
+                                <div class="progress-bar-container">
+                                    <div class="progress-bar"></div>
+                                </div>
+                                <span class="skill-card-percentage">90%</span>
+                            </div>
+                        </div>
+
+                        <!-- Skill 4: JavaScript -->
+                        <div class="skill-card-creative skill-item" data-level="85">
+                            <div class="skill-card-header">
+                                <i data-lucide="code" class="skill-card-icon"></i>
+                                <span class="skill-card-group">Web Tech</span>
+                            </div>
+                            <h3 class="skill-card-name">JavaScript</h3>
+                            <div class="skill-card-progress-wrap">
+                                <div class="progress-bar-container">
+                                    <div class="progress-bar"></div>
+                                </div>
+                                <span class="skill-card-percentage">85%</span>
+                            </div>
+                        </div>
+
+                        <!-- Skill 5: React.js -->
+                        <div class="skill-card-creative skill-item" data-level="75">
+                            <div class="skill-card-header">
+                                <i data-lucide="cpu" class="skill-card-icon"></i>
+                                <span class="skill-card-group">Web Tech</span>
+                            </div>
+                            <h3 class="skill-card-name">React.js</h3>
+                            <div class="skill-card-progress-wrap">
+                                <div class="progress-bar-container">
+                                    <div class="progress-bar"></div>
+                                </div>
+                                <span class="skill-card-percentage">75%</span>
+                            </div>
+                        </div>
+
+                        <!-- Skill 6: Power BI -->
+                        <div class="skill-card-creative skill-item" data-level="70">
+                            <div class="skill-card-header">
+                                <i data-lucide="bar-chart-3" class="skill-card-icon"></i>
+                                <span class="skill-card-group">Tools</span>
+                            </div>
+                            <h3 class="skill-card-name">Power BI</h3>
+                            <div class="skill-card-progress-wrap">
+                                <div class="progress-bar-container">
+                                    <div class="progress-bar"></div>
+                                </div>
+                                <span class="skill-card-percentage">70%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="specializations-wrapper">
+                        <h3 class="skill-group-title">Specializations</h3>
+                        <div class="skills-chips-wrapper">
+                            <span class="skill-chip">Generative AI</span>
+                            <span class="skill-chip">NLP</span>
+                            <span class="skill-chip">Prompt Engineering</span>
+                            <span class="skill-chip">Flask</span>
+                            <span class="skill-chip">Git</span>
+                            <span class="skill-chip">Databases</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Education Section -->
+                <section class="portfolio-section glass-card" id="education">
+                    <h2 class="section-title"><i data-lucide="graduation-cap"></i> EDUCATION</h2>
+                    <div class="education-grid">
+                        <!-- Education Card 1 -->
+                        <div class="education-card">
+                            <h3 class="edu-degree">Bachelor of Technology (Information Technology)</h3>
+                            <div class="edu-institution-row">
+                                <a href="https://diet.ac.in/" target="_blank" class="edu-link">
+                                    Dhanekula Institute of Engineering and Technology <i data-lucide="external-link" class="inline-icon"></i>
+                                </a>
+                                <span class="date-badge">2022 – 2026</span>
+                            </div>
+                            <div class="edu-score-badge">CGPA: 7.9</div>
+                        </div>
+ 
+                        <!-- Education Card 2 -->
+                        <div class="education-card">
+                            <h3 class="edu-degree">Intermediate Education</h3>
+                            <div class="edu-institution-row">
+                                <a href="https://www.saradaedu.com/" target="_blank" class="edu-link">
+                                    Sri Sarada Junior College <i data-lucide="external-link" class="inline-icon"></i>
+                                </a>
+                                <span class="date-badge">2020 – 2022</span>
+                            </div>
+                            <div class="edu-score-badge">Percentage: 85%</div>
+                        </div>
+
+                        <!-- Education Card 3 -->
+                        <div class="education-card">
+                            <h3 class="edu-degree">Secondary School Education</h3>
+                            <div class="edu-institution-row">
+                                <a href="https://www.stjosephemschool.com/" target="_blank" class="edu-link">
+                                    St. Joseph English Medium High School <i data-lucide="external-link" class="inline-icon"></i>
+                                </a>
+                                <span class="date-badge">2019 – 2020</span>
+                            </div>
+                            <div class="edu-score-badge">Percentage: 90.3%</div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Certificates Section -->
+                <section class="portfolio-section glass-card" id="certificates">
+                    <h2 class="section-title"><i data-lucide="award"></i> CERTIFICATES</h2>
+                    <div class="certificates-list">
+                        <!-- Certificate Item 1 -->
+                        <div class="certificate-item">
+                            <i data-lucide="shield-check" class="cert-icon"></i>
+                            <div class="cert-info">
+                                <h3 class="cert-name">
+                                    <a href="https://example.com/certificate1" target="_blank">
+                                        Generative AI Foundation Course
+                                    </a>
+                                </h3>
+                                <p class="cert-issuer">IIDT / BlackBucks</p>
+                            </div>
+                        </div>
+                        <!-- Certificate Item 2 -->
+                        <div class="certificate-item">
+                            <i data-lucide="shield-check" class="cert-icon"></i>
+                            <div class="cert-info">
+                                <h3 class="cert-name">
+                                    <a href="https://example.com/certificate2" target="_blank">
+                                        React.js & Frontend Web Development
+                                    </a>
+                                </h3>
+                                <p class="cert-issuer">Coursera</p>
+                            </div>
+                        </div>
+                        <!-- Certificate Item 3 -->
+                        <div class="certificate-item">
+                            <i data-lucide="shield-check" class="cert-icon"></i>
+                            <div class="cert-info">
+                                <h3 class="cert-name">
+                                    <a href="https://example.com/certificate3" target="_blank">
+                                        Advanced SQL & Database Administration
+                                    </a>
+                                </h3>
+                                <p class="cert-issuer">Udemy</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Languages & Strengths Section -->
+                <div class="split-section">
+                    <!-- Languages Section -->
+                    <section class="portfolio-section glass-card flex-1" id="languages">
+                        <h2 class="section-title"><i data-lucide="languages"></i> Languages</h2>
+                        <div class="languages-list-creative">
+                            <!-- English -->
+                            <div class="lang-item-creative lang-bar-item" data-level="100">
+                                <div class="lang-header">
+                                    <span class="lang-name">English</span>
+                                    <span class="lang-badge">Native</span>
+                                </div>
+                                <div class="lang-progress-bg">
+                                    <div class="lang-progress-bar"></div>
+                                </div>
+                            </div>
+
+                            <!-- Telugu -->
+                            <div class="lang-item-creative lang-bar-item" data-level="100">
+                                <div class="lang-header">
+                                    <span class="lang-name">Telugu</span>
+                                    <span class="lang-badge">Native</span>
+                                </div>
+                                <div class="lang-progress-bg">
+                                    <div class="lang-progress-bar"></div>
+                                </div>
+                            </div>
+
+                            <!-- Hindi -->
+                            <div class="lang-item-creative lang-bar-item" data-level="60">
+                                <div class="lang-header">
+                                    <span class="lang-name">Hindi</span>
+                                    <span class="lang-badge">Professional</span>
+                                </div>
+                                <div class="lang-progress-bg">
+                                    <div class="lang-progress-bar"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Strengths Section -->
+                    <section class="portfolio-section glass-card flex-1" id="strengths">
+                        <h2 class="section-title"><i data-lucide="gem"></i> Strengths</h2>
+                        <div class="strengths-grid-creative">
+                            <!-- Strength 1: Problem Solving -->
+                            <div class="strength-card-creative">
+                                <div class="strength-card-header">
+                                    <i data-lucide="brain" class="strength-card-icon"></i>
+                                    <h4 class="strength-card-title">Problem Solving</h4>
+                                </div>
+                                <p class="strength-card-desc">Analytical and algorithmic thinker, skilled in resolving complex engineering issues.</p>
+                            </div>
+
+                            <!-- Strength 2: Team Collaboration -->
+                            <div class="strength-card-creative">
+                                <div class="strength-card-header">
+                                    <i data-lucide="users" class="strength-card-icon"></i>
+                                    <h4 class="strength-card-title">Team Collaboration</h4>
+                                </div>
+                                <p class="strength-card-desc">Productive communicator and cooperative player in multidisciplinary environments.</p>
+                            </div>
+
+                            <!-- Strength 3: Fast Learner -->
+                            <div class="strength-card-creative">
+                                <div class="strength-card-header">
+                                    <i data-lucide="zap" class="strength-card-icon"></i>
+                                    <h4 class="strength-card-title">Fast Learner</h4>
+                                </div>
+                                <p class="strength-card-desc">Adaptive to emerging platforms, tools, and data paradigms swiftly.</p>
+                            </div>
+
+                            <!-- Strength 4: Time Management -->
+                            <div class="strength-card-creative">
+                                <div class="strength-card-header">
+                                    <i data-lucide="clock" class="strength-card-icon"></i>
+                                    <h4 class="strength-card-title">Time Management</h4>
+                                </div>
+                                <p class="strength-card-desc">Goal-oriented planner, delivering analytical models within project milestones.</p>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+    </div>
+
+    <!-- Custom JS -->
+    <script src="portf.js"></script>
+</body>
+
+</html>

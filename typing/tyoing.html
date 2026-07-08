@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mahabharata Speed Typing Test</title>
+    <meta name="description" content="A premium, interactive speed typing test based on wisdom, dialogues, and quotes from the ancient Indian epic Mahabharata.">
+    <!-- Google Fonts for premium typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="tyoing.css">
+</head>
+<body class="theme-default">
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <h1 class="main-title">Kurukshetra Speed Typing Test</h1>
+            <p class="subtitle">Test your typing speed and precision with the eternal wisdom of the Mahabharata</p>
+        </header>
+
+        <!-- Main Workspace Area -->
+        <main class="test-workspace" id="speedTypingTest">
+            
+            <!-- Statistics Bar -->
+            <section class="stats-bar" aria-label="Live Statistics">
+                <div class="stat-card" id="timerContainer">
+                    <div class="stat-icon-wrapper">
+                        <svg class="stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <polyline points="12 6 12 12 16 14"></polyline>
+                        </svg>
+                    </div>
+                    <div class="stat-content">
+                        <span class="stat-title">Timer</span>
+                        <span class="stat-value" id="timer">0 <small>s</small></span>
+                    </div>
+                </div>
+
+                <div class="stat-card" id="wpmContainer">
+                    <div class="stat-icon-wrapper">
+                        <svg class="stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                        </svg>
+                    </div>
+                    <div class="stat-content">
+                        <span class="stat-title">Speed</span>
+                        <span class="stat-value" id="wpm">0 <small>WPM</small></span>
+                    </div>
+                </div>
+
+                <div class="stat-card" id="accuracyContainer">
+                    <div class="stat-icon-wrapper">
+                        <svg class="stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <circle cx="12" cy="12" r="6"></circle>
+                            <circle cx="12" cy="12" r="2"></circle>
+                        </svg>
+                    </div>
+                    <div class="stat-content">
+                        <span class="stat-title">Accuracy</span>
+                        <span class="stat-value" id="accuracy">100 <small>%</small></span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Loading Spinner (Visible when fetching/switching quotes) -->
+            <div class="spinner-container id-spinner-hidden" id="spinner">
+                <div class="spinner"></div>
+                <p class="spinner-text">Consulting the Sages...</p>
+            </div>
+
+            <!-- Quote Container (Displays quote to type) -->
+            <section class="quote-container" id="quoteContainer" aria-label="Quote to Type">
+                <div class="quote-body" id="quoteDisplay">
+                    <!-- JavaScript will insert letter spans here -->
+                </div>
+                <div class="quote-author-wrapper">
+                    <span class="quote-ornament left">❦</span>
+                    <span class="quote-author" id="quoteAuthor">Loading quotation...</span>
+                    <span class="quote-ornament right">❦</span>
+                </div>
+            </section>
+
+            <!-- Input Container (Area for user typing) -->
+            <section class="input-container" id="inputContainer" aria-label="Typing Input Area">
+                <textarea 
+                    id="quoteInput" 
+                    placeholder="Type the passage above. Note: Caps Lock and small/capital letters matter exactly!" 
+                    spellcheck="false" 
+                    autocomplete="off" 
+                    autocorrect="off" 
+                    autocapitalize="off" 
+                    rows="3"
+                ></textarea>
+                
+                <!-- Typing progress indicator bar -->
+                <div class="progress-bar-container">
+                    <div class="progress-bar-fill" id="progressBar"></div>
+                </div>
+            </section>
+
+            <!-- Button Controls Panel -->
+            <div class="action-buttons-container">
+                <button class="action-btn submit-btn" id="submitBtn">
+                    <svg class="action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                        <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                    </svg>
+                    Submit Test
+                </button>
+                <button class="action-btn reset-btn" id="resetBtn">
+                    <svg class="action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"></path>
+                    </svg>
+                    New Passage
+                </button>
+            </div>
+
+            <!-- Banner / Modal Results and Notifications -->
+            <section class="result-feedback-container" id="result" aria-label="Feedback and Results">
+                <!-- Dynamic feedback content will be written here by Javascript -->
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="tyoing.js"></script>
+</body>
+</html>

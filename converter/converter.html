@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Converter </title>
+  <meta name="description" content="Sleek, modern unit and currency converter card widget.">
+  
+  <!-- Premium Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="converter.css">
+</head>
+<body>
+  <!-- Central Converter Widget Card -->
+  <div class="converter-card">
+    
+    <!-- Widget Header -->
+    <header class="card-header">
+      <div class="header-title">
+        <i class="fa-solid fa-calculator title-icon"></i>
+        <h1>Converter</h1>
+      </div>
+      <button class="theme-btn" id="theme-toggle" title="Toggle Theme">
+        <i class="fa-solid fa-moon"></i>
+      </button>
+    </header>
+    
+    <!-- Navigation Tabs for Categories -->
+    <nav class="category-tabs">
+      <button class="tab-btn active" data-cat="currency" title="Currency">
+        <i class="fa-solid fa-coins"></i>
+        <span>Currency</span>
+      </button>
+      <button class="tab-btn" data-cat="distances" title="Length">
+        <i class="fa-solid fa-ruler-horizontal"></i>
+        <span>Length</span>
+      </button>
+      <button class="tab-btn" data-cat="weight" title="Weight">
+        <i class="fa-solid fa-weight-hanging"></i>
+        <span>Weight</span>
+      </button>
+      <button class="tab-btn" data-cat="temperature" title="Temperature">
+        <i class="fa-solid fa-temperature-half"></i>
+        <span>Temp</span>
+      </button>
+      <button class="tab-btn" data-cat="speed" title="Speed">
+        <i class="fa-solid fa-gauge-high"></i>
+        <span>Speed</span>
+      </button>
+    </nav>
+    
+    <!-- Main Workspace -->
+    <main class="card-body">
+      <!-- Input Display & Unit Selection (From) -->
+      <div class="value-row active-row" id="from-row">
+        <div class="display-wrapper">
+          <span class="unit-symbol" id="from-symbol">$</span>
+          <div class="value-text" id="from-value">0</div>
+        </div>
+        <select class="unit-select" id="from-select">
+          <!-- Populated dynamically via Javascript -->
+        </select>
+      </div>
+      
+      <!-- Result Display & Unit Selection (To) -->
+      <div class="value-row" id="to-row">
+        <div class="display-wrapper">
+          <span class="unit-symbol" id="to-symbol">₹</span>
+          <div class="value-text" id="to-value">0</div>
+        </div>
+        <select class="unit-select" id="to-select">
+          <!-- Populated dynamically via Javascript -->
+        </select>
+      </div>
+      
+      <!-- Exchange Rate Info / Formula Description -->
+      <div class="rate-info" id="rate-info">
+        <div class="rate-text" id="rate-scale">1 USD = 83.50 INR</div>
+        <div class="rate-timestamp" id="rate-timestamp"></div>
+        <button class="update-btn" id="update-rates">Update rates</button>
+      </div>
+      
+      <!-- Keypad Input Grid -->
+      <div class="keypad-grid">
+        <!-- Row 1 -->
+        <button class="key-btn action-btn" id="key-ce">CE</button>
+        <button class="key-btn action-btn" id="key-backspace" aria-label="Backspace">
+          <i class="fa-solid fa-delete-left"></i>
+        </button>
+        <button class="key-btn action-btn" id="key-neg">+/-</button>
+        
+        <!-- Row 2 -->
+        <button class="key-btn num-btn" data-val="7">7</button>
+        <button class="key-btn num-btn" data-val="8">8</button>
+        <button class="key-btn num-btn" data-val="9">9</button>
+        
+        <!-- Row 3 -->
+        <button class="key-btn num-btn" data-val="4">4</button>
+        <button class="key-btn num-btn" data-val="5">5</button>
+        <button class="key-btn num-btn" data-val="6">6</button>
+        
+        <!-- Row 4 -->
+        <button class="key-btn num-btn" data-val="1">1</button>
+        <button class="key-btn num-btn" data-val="2">2</button>
+        <button class="key-btn num-btn" data-val="3">3</button>
+        
+        <!-- Row 5 -->
+        <button class="key-btn num-btn span-2" data-val="0">0</button>
+        <button class="key-btn num-btn" data-val=".">.</button>
+      </div>
+    </main>
+    
+  </div>
+  
+  <!-- Script Reference -->
+  <script src="converter.js"></script>
+</body>
+</html>

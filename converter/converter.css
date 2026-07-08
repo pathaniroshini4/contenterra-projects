@@ -1,0 +1,323 @@
+/* 
+   Modern Dashboard Card Unit Converter Stylesheet
+   */
+/* Design Tokens & Theme Variables */
+:root {
+  --font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', sans-serif;
+  --font-display: 'Outfit', 'Segoe UI Variable', sans-serif;
+  --transition: 0.2s ease;
+
+  /* Light Theme Variables */
+  --bg-body: radial-gradient(circle at 50% 30%, #f0f4f9 0%, #d9e2ec 100%);
+  --card-bg: rgba(255, 255, 255, 0.75);
+  --border-color: rgba(0, 0, 0, 0.08);
+  --text-primary: #1f2937;
+  --text-secondary: #4b5563;
+  --text-link: #2563eb;
+  
+  --input-bg: rgba(255, 255, 255, 0.9);
+  --row-active-indicator: #2563eb;
+  --row-active-bg: rgba(37, 99, 235, 0.03);
+  
+  --btn-bg: rgba(255, 255, 255, 0.8);
+  --btn-hover-bg: #ffffff;
+  --btn-active-bg: #f3f4f6;
+  --btn-fn-bg: #f3f4f6;
+  --btn-fn-hover-bg: #e5e7eb;
+}
+
+html[data-theme="dark"] {
+  /* Dark Theme Variables */
+  --bg-body: radial-gradient(circle at 50% 30%, #1e1e24 0%, #111115 100%);
+  --card-bg: rgba(28, 28, 35, 0.85);
+  --border-color: rgba(255, 255, 255, 0.08);
+  --text-primary: #f9fafb;
+  --text-secondary: #9ca3af;
+  --text-link: #60a5fa;
+  
+  --input-bg: rgba(255, 255, 255, 0.04);
+  --row-active-indicator: #60a5fa;
+  --row-active-bg: rgba(96, 165, 250, 0.03);
+  
+  --btn-bg: rgba(255, 255, 255, 0.05);
+  --btn-hover-bg: rgba(255, 255, 255, 0.1);
+  --btn-active-bg: rgba(255, 255, 255, 0.03);
+  --btn-fn-bg: rgba(255, 255, 255, 0.03);
+  --btn-fn-hover-bg: rgba(255, 255, 255, 0.08);
+}
+
+/* General Resets */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: var(--font-family);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+body {
+  background: var(--bg-body);
+  color: var(--text-primary);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  transition: background var(--transition);
+}
+
+/* Centered Converter Widget Card */
+.converter-card {
+  width: 100%;
+  max-width: 440px;
+  background: var(--card-bg);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.15);
+  overflow: hidden;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  transition: background var(--transition);
+}
+
+/* Header styling */
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.header-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.header-title h1 {
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.title-icon {
+  font-size: 18px;
+  color: var(--text-link);
+}
+
+.theme-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: none;
+  background: var(--btn-bg);
+  color: var(--text-primary);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background var(--transition);
+}
+
+.theme-btn:hover {
+  background: var(--btn-hover-bg);
+}
+
+/* Category Navigation Tabs */
+.category-tabs {
+  display: flex;
+  overflow-x: auto;
+  gap: 4px;
+  padding-bottom: 6px;
+}
+
+.category-tabs::-webkit-scrollbar {
+  height: 4px;
+}
+
+.category-tabs::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 2px;
+}
+
+.tab-btn {
+  flex: 1;
+  min-width: 76px;
+  padding: 10px 4px;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 500;
+  transition: background var(--transition), color var(--transition);
+}
+
+.tab-btn i {
+  font-size: 15px;
+}
+
+.tab-btn:hover {
+  background: var(--btn-fn-hover-bg);
+}
+
+.tab-btn.active {
+  background: var(--row-active-bg);
+  color: var(--text-link);
+}
+
+/* Card Workspace content */
+.card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Value row container */
+.value-row {
+  background: var(--input-bg);
+  border: 1px solid var(--border-color);
+  border-left: 3px solid transparent;
+  padding: 12px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: border-color var(--transition), background var(--transition);
+}
+
+.value-row.active-row {
+  border-left-color: var(--row-active-indicator);
+  border-color: var(--border-color);
+  background: var(--row-active-bg);
+}
+
+.display-wrapper {
+  display: flex;
+  align-items: baseline;
+  margin-bottom: 6px;
+}
+
+.unit-symbol {
+  font-size: 28px;
+  font-weight: 300;
+  margin-right: 8px;
+}
+
+.value-text {
+  font-family: var(--font-display);
+  font-size: 40px;
+  font-weight: 300;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex-grow: 1;
+  line-height: 1;
+}
+
+.value-row.active-row .value-text {
+  font-weight: 500;
+}
+
+/* Dynamic dropdown selector styling */
+.unit-select {
+  width: 100%;
+  padding: 6px 4px;
+  border: 1px solid var(--border-color);
+  background: var(--btn-bg);
+  color: var(--text-primary);
+  border-radius: 4px;
+  outline: none;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.unit-select option {
+  background: var(--card-bg);
+  color: var(--text-primary);
+}
+
+/* Conversion Scale Rate details */
+.rate-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+  color: var(--text-secondary);
+  padding: 0 4px;
+}
+
+.rate-text {
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.update-btn {
+  border: none;
+  background: transparent;
+  color: var(--text-link);
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.update-btn:hover {
+  text-decoration: underline;
+}
+
+/* Keypad Layout styles */
+.keypad-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  margin-top: 8px;
+}
+
+.key-btn {
+  height: 48px;
+  border: 1px solid var(--border-color);
+  background: var(--btn-bg);
+  color: var(--text-primary);
+  font-size: 18px;
+  font-weight: 500;
+  border-radius: 6px;
+  cursor: pointer;
+  outline: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background var(--transition), transform 0.05s ease;
+}
+
+.key-btn:hover {
+  background: var(--btn-hover-bg);
+}
+
+.key-btn:active {
+  transform: scale(0.97);
+}
+
+.key-btn.action-btn {
+  background: var(--btn-fn-bg);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.key-btn.action-btn:hover {
+  background: var(--btn-fn-hover-bg);
+}
+
+.key-btn.span-2 {
+  grid-column: span 2;
+}
+
+.key-btn:disabled {
+  opacity: 0.3;
+  pointer-events: none;
+}
